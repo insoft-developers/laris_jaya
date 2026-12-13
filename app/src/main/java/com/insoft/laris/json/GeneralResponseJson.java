@@ -3,6 +3,11 @@ package com.insoft.laris.json;
 public class GeneralResponseJson {
     private String resultcode;
     private String pesan;
+    private String message;
+
+    public String getMessage() {
+        return message;
+    }
 
     public String getResultcode() {
         return resultcode;

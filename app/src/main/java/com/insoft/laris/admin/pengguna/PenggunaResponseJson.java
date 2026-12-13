@@ -5,6 +5,7 @@ import java.util.List;
 
 public class PenggunaResponseJson {
     private String resultcode;
+    private String message;
 
     public String getResultcode() {
         return resultcode;
@@ -23,4 +24,8 @@ public class PenggunaResponseJson {
     }
 
     private List<PenggunaModel> data = new ArrayList<>();
+
+    public String getMessage() {
+        return message;
+    }
 }

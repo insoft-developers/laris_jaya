@@ -1,112 +1,238 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F5F7FA"
     tools:context=".admin.pengguna.PenggunaAddActivity">
+
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:fillViewport="true"
-        >
+        android:clipToPadding="false">
 
         <LinearLayout
-            android:layout_margin="15dp"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <LinearLayout
-                android:weightSum="2"
-                android:orientation="horizontal"
+            <!-- HEADER -->
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:text="Tambah Pengguna"
+                android:textColor="#172B4D"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="22dp"
+                android:text="Lengkapi informasi pengguna berikut."
+                android:textColor="#7B8794"
+                android:textSize="13sp" />
+
+            <!-- FORM CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:background="@drawable/button_round_4">
+
+                <!-- USERNAME -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Username"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <EditText
-                    android:layout_weight="0.3"
                     android:id="@+id/et_username"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Username"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="14dp"
+                    android:hint="Masukkan username"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#9AA5B1"
+                    android:textSize="14sp"
+                    android:singleLine="true"
+                    android:inputType="text"
+                    android:autofillHints="username" />
 
+                <!-- PASSWORD -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Password"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="14dp"
+                    android:hint="Masukkan password"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#9AA5B1"
+                    android:textSize="14sp"
+                    android:singleLine="true"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword" />
+
+                <!-- LEVEL -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Level Pengguna"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spn_level"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="10dp"
+                    android:minHeight="48dp" />
+
+                <!-- CABANG -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Cabang"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spn_cabang"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="10dp"
+                    android:minHeight="48dp" />
+
+                <!-- NAMA LENGKAP -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Nama Lengkap"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="14dp"
+                    android:hint="Masukkan nama lengkap"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#9AA5B1"
+                    android:textSize="14sp"
+                    android:singleLine="true"
+                    android:inputType="textPersonName"
+                    android:autofillHints="name" />
+
+                <!-- ALAMAT -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Alamat"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_alamat"
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:padding="14dp"
+                    android:gravity="top"
+                    android:hint="Masukkan alamat (opsional)"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#9AA5B1"
+                    android:textSize="14sp"
+                    android:inputType="textCapSentences|textMultiLine" />
+
+                <!-- WHATSAPP -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Nomor WhatsApp"
+                    android:textColor="#344563"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_telepon"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:background="@drawable/button_round_4"
+                    android:paddingHorizontal="14dp"
+                    android:hint="Contoh: 08123456789 (opsional)"
+                    android:textColor="#172B4D"
+                    android:textColorHint="#9AA5B1"
+                    android:textSize="14sp"
+                    android:singleLine="true"
+                    android:inputType="phone"
+                    android:autofillHints="phone" />
+
+                <!-- BUTTON -->
+                <Button
+                    android:id="@+id/btn_simpan"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginBottom="5dp"
+                    android:background="@drawable/button_round_7"
+                    android:text="Simpan Pengguna"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
 
-
-            <EditText
-                android:id="@+id/et_password"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="Password"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <Spinner
-                android:id="@+id/spn_level"
-                android:layout_marginTop="15dp"
-                android:paddingHorizontal="15dp"
-                android:paddingVertical="10dp"
-                android:background="@drawable/button_round_4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-
-            <EditText
-                android:id="@+id/et_name"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="Nama Lengkap"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-
-            <EditText
-                android:id="@+id/et_alamat"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="Alamat (Opsional)"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <EditText
-                android:id="@+id/et_telepon"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="No Whatsapp (Opsional)"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-
-
-            <Button
-                android:layout_marginBottom="50dp"
-                android:layout_marginTop="40dp"
-                android:id="@+id/btn_simpan"
-                android:textColor="@color/white"
-                android:background="@drawable/button_round_7"
-                android:text="Simpan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
+                android:layout_height="20dp" />
 
         </LinearLayout>
     </ScrollView>
 
     <ProgressBar
-        android:visibility="gone"
-        android:layout_centerInParent="true"
         android:id="@+id/loading"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
 
-
-
-</RelativeLayout>
+</FrameLayout>

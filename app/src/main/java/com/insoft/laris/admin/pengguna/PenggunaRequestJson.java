@@ -8,6 +8,12 @@ public class PenggunaRequestJson {
     private String nm_pengguna;
     private String password;
 
+    public void setCabang_id(int cabang_id) {
+        this.cabang_id = cabang_id;
+    }
+
+    private int cabang_id;
+
     public int getId() {
         return id;
     }

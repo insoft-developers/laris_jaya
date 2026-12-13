@@ -1,5 +1,11 @@
 package com.insoft.laris.utils;
 
+import com.insoft.laris.admin.cabang.CabangRequestJson;
+import com.insoft.laris.admin.cabang.CabangResponseJson;
+import com.insoft.laris.admin.cabang.hapus.CabangHapusRequestJson;
+import com.insoft.laris.admin.cabang.hapus.CabangHapusResponseJson;
+import com.insoft.laris.admin.cabang.tambah.CabangTambahRequestJson;
+import com.insoft.laris.admin.cabang.tambah.CabangTambahResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusRequestJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranRequestJson;
@@ -212,6 +218,22 @@ public interface RegisterAPI {
 
     @POST("pembelian_hapus")
     Call<PembelianHapusReponseJson> pembelian_hapus(@Body PembelianHapusRequestJson param);
+
+    @POST("cabang_list")
+    Call<CabangResponseJson> cabang_list(@Body CabangRequestJson param);
+
+    @POST("cabang_hapus")
+    Call<CabangHapusResponseJson> cabang_hapus(@Body CabangHapusRequestJson param);
+
+    @POST("cabang_tambah")
+    Call<CabangTambahResponseJson> cabang_tambah(
+            @Body CabangTambahRequestJson param
+    );
+
+    @POST("cabang_update")
+    Call<CabangTambahResponseJson> cabang_update(
+            @Body CabangTambahRequestJson param
+    );
 
 
 }

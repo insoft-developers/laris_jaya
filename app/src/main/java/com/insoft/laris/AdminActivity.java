@@ -13,6 +13,7 @@ import android.widget.Toast;
 import com.google.android.material.card.MaterialCardView;
 import com.insoft.laris.admin.MasterBarangActivity;
 import com.insoft.laris.admin.MasterPelangganActivity;
+import com.insoft.laris.admin.cabang.CabangActivity;
 import com.insoft.laris.admin.pembayaran.PembayaranActivity;
 import com.insoft.laris.admin.pembelian.PembelianActivity;
 import com.insoft.laris.admin.pengguna.PenggunaModel;
@@ -40,7 +41,7 @@ import retrofit2.Response;
 
 public class AdminActivity extends AppCompatActivity {
     private ProgressBar loading;
-    private MaterialCardView btnbarang, btnlaporan, btnpelanggan, btn_sync, btnPengguna, btnPiutang;
+    private MaterialCardView btnbarang, btnlaporan, btnpelanggan, btn_sync, btnPengguna, btnPiutang, btnCabang;
     private MaterialCardView btnpembayaran, btnsupplier, btnpembelian;
     MyDatabaseHelper db;
     private List<Produk> dataProduk;
@@ -65,12 +66,14 @@ public class AdminActivity extends AppCompatActivity {
         btnPengguna = findViewById(R.id.btn_pengguna);
         btnpembayaran = findViewById(R.id.btn_pembayaran);
         btnsupplier = findViewById(R.id.btn_supplier);
+        btnCabang = findViewById(R.id.btn_cabang);
         txtKeluar = findViewById(R.id.txt_keluar);
         btn_sync = findViewById(R.id.btn_sync);
         btnPiutang = findViewById(R.id.btn_piutang);
         btnpembelian = findViewById(R.id.btn_pembelian);
         loading = findViewById(R.id.loading);
         sessionManager = new SessionManager(this);
+
 
         btn_sync.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -152,6 +155,14 @@ public class AdminActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(AdminActivity.this, SupplierActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btnCabang.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AdminActivity.this, CabangActivity.class);
                 startActivity(intent);
             }
         });
