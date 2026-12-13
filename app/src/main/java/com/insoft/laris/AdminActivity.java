@@ -14,6 +14,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.insoft.laris.admin.MasterBarangActivity;
 import com.insoft.laris.admin.MasterPelangganActivity;
 import com.insoft.laris.admin.cabang.CabangActivity;
+import com.insoft.laris.admin.konversi.KonversiStokActivity;
 import com.insoft.laris.admin.pembayaran.PembayaranActivity;
 import com.insoft.laris.admin.pembelian.PembelianActivity;
 import com.insoft.laris.admin.pengguna.PenggunaModel;
@@ -42,7 +43,7 @@ import retrofit2.Response;
 public class AdminActivity extends AppCompatActivity {
     private ProgressBar loading;
     private MaterialCardView btnbarang, btnlaporan, btnpelanggan, btn_sync, btnPengguna, btnPiutang, btnCabang;
-    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian;
+    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian, btnkonversi, btnmutasi;
     MyDatabaseHelper db;
     private List<Produk> dataProduk;
     private List<Pelanggan> dataPelanggan;
@@ -67,6 +68,8 @@ public class AdminActivity extends AppCompatActivity {
         btnpembayaran = findViewById(R.id.btn_pembayaran);
         btnsupplier = findViewById(R.id.btn_supplier);
         btnCabang = findViewById(R.id.btn_cabang);
+        btnkonversi = findViewById(R.id.btn_konversi_stok);
+        btnmutasi = findViewById(R.id.btn_transfer_stok);
         txtKeluar = findViewById(R.id.txt_keluar);
         btn_sync = findViewById(R.id.btn_sync);
         btnPiutang = findViewById(R.id.btn_piutang);
@@ -74,6 +77,14 @@ public class AdminActivity extends AppCompatActivity {
         loading = findViewById(R.id.loading);
         sessionManager = new SessionManager(this);
 
+
+        btnkonversi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AdminActivity.this, KonversiStokActivity.class);
+                startActivity(intent);
+            }
+        });
 
         btn_sync.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -6,6 +6,8 @@ import com.insoft.laris.admin.cabang.hapus.CabangHapusRequestJson;
 import com.insoft.laris.admin.cabang.hapus.CabangHapusResponseJson;
 import com.insoft.laris.admin.cabang.tambah.CabangTambahRequestJson;
 import com.insoft.laris.admin.cabang.tambah.CabangTambahResponseJson;
+import com.insoft.laris.admin.konversi.KonversiStokRequestJson;
+import com.insoft.laris.admin.konversi.KonversiStokResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusRequestJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranRequestJson;
@@ -234,6 +236,12 @@ public interface RegisterAPI {
     Call<CabangTambahResponseJson> cabang_update(
             @Body CabangTambahRequestJson param
     );
+
+    @POST("konversi_stok_list")
+    Call<KonversiStokResponseJson> konversi_stok_list(@Body KonversiStokRequestJson param);
+
+
+
 
 
 }

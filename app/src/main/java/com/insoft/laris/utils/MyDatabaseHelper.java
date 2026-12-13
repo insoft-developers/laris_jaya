@@ -16,7 +16,7 @@ import com.insoft.laris.model.RingkasanTransaksi;
 public class MyDatabaseHelper extends SQLiteOpenHelper {
     private Context context;
     private static final String DATABASE_NAME = "ikasir.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     private static final String TABLE_COUNTER = "counter_nota";
     private static final String TABLE_NAME = "tmp_penjualan";
@@ -95,6 +95,9 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_PHONE = "telepon";
     private static final String COLUMN_LEVEL = "level";
 
+    private static final String TMP_KONVERSI = "tmp_konversi_stok";
+    private static final String TMP_KONVERSI_ITEM = "tmp_konversi_stok_item";
+
 
 
     public MyDatabaseHelper(@Nullable Context context) {
@@ -172,6 +175,8 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
 
 
         db.execSQL(query);
+
+
 
 
         String transaksi_table = "CREATE TABLE " + TABLE_TRANSAKSI +
@@ -256,20 +261,73 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(tmp_pembelian_table);
 
+        String tmp_konversi_table = "CREATE TABLE " + TMP_KONVERSI + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "cabang_id INTEGER, " +
+                "kd_barang_asal TEXT, " +
+                "nm_barang_asal TEXT, " +
+                "jumlah_input INTEGER DEFAULT 0, " +
+                "tanggal TEXT, " +
+                "keterangan TEXT" +
+                ")";
+
+        db.execSQL(tmp_konversi_table);
+
+        String tmp_konversi_item_table = "CREATE TABLE " + TMP_KONVERSI_ITEM + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "kd_barang TEXT, " +
+                "barcode TEXT, " +
+                "nm_barang TEXT, " +
+                "satuan TEXT DEFAULT 'butir', " +
+                "jumlah INTEGER DEFAULT 0" +
+                ")";
+
+        db.execSQL(tmp_konversi_item_table);
+
     }
 
+//    @Override
+//    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TRANSAKSI);
+//        db.execSQL("DROP TABLE IF EXISTS " + MASTER_BARANG);
+//        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PELANGGAN);
+//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PENJUALAN);
+//        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PENJUALAN_ITEM);
+//        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PELANGGAN);
+//        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PENGGUNA);
+//        db.execSQL("DROP TABLE IF EXISTS " + TMP_PEMBELIAN);
+//    }
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TRANSAKSI);
-        db.execSQL("DROP TABLE IF EXISTS " + MASTER_BARANG);
-        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PELANGGAN);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PENJUALAN);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PENJUALAN_ITEM);
-        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PELANGGAN);
-        db.execSQL("DROP TABLE IF EXISTS " + MASTER_PENGGUNA);
-        db.execSQL("DROP TABLE IF EXISTS " + TMP_PEMBELIAN);
+
+        if (oldVersion < 2) {
+
+            String tmp_konversi_table = "CREATE TABLE IF NOT EXISTS " + TMP_KONVERSI + " (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "cabang_id INTEGER, " +
+                    "kd_barang_asal TEXT, " +
+                    "nm_barang_asal TEXT, " +
+                    "jumlah_input INTEGER DEFAULT 0, " +
+                    "tanggal TEXT, " +
+                    "keterangan TEXT" +
+                    ")";
+
+            db.execSQL(tmp_konversi_table);
+
+            String tmp_konversi_item_table = "CREATE TABLE IF NOT EXISTS " + TMP_KONVERSI_ITEM + " (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "kd_barang TEXT, " +
+                    "barcode TEXT, " +
+                    "nm_barang TEXT, " +
+                    "satuan TEXT DEFAULT 'butir', " +
+                    "jumlah INTEGER DEFAULT 0" +
+                    ")";
+
+            db.execSQL(tmp_konversi_item_table);
+        }
     }
+
 
 
     public void insert_tmp_pembelian(
@@ -1034,6 +1092,189 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
         }
 
         return namaPengguna;
+    }
+
+    public boolean simpan_tmp_konversi(
+            int cabang_id,
+            String kd_barang_asal,
+            String nm_barang_asal,
+            int jumlah_input,
+            String tanggal,
+            String keterangan
+    ) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues cv = new ContentValues();
+        cv.put("cabang_id", cabang_id);
+        cv.put("kd_barang_asal", kd_barang_asal);
+        cv.put("nm_barang_asal", nm_barang_asal);
+        cv.put("jumlah_input", jumlah_input);
+        cv.put("tanggal", tanggal);
+        cv.put("keterangan", keterangan);
+
+        db.beginTransaction();
+
+        try {
+            db.delete(TMP_KONVERSI_ITEM, null, null);
+            db.delete(TMP_KONVERSI, null, null);
+
+            long result = db.insert(TMP_KONVERSI, null, cv);
+
+            if (result == -1) {
+                return false;
+            }
+
+            db.setTransactionSuccessful();
+            return true;
+
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public Cursor tampilkan_tmp_konversi() {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        return db.rawQuery(
+                "SELECT * FROM " + TMP_KONVERSI + " ORDER BY id DESC LIMIT 1",
+                null
+        );
+    }
+
+
+    public boolean tambah_tmp_konversi_item(
+            String kd_barang,
+            String barcode,
+            String nm_barang,
+            String satuan,
+            int jumlah
+    ) {
+        if (jumlah <= 0) return false;
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.beginTransaction();
+
+        Cursor cursor = null;
+
+        try {
+            cursor = db.rawQuery(
+                    "SELECT id, jumlah FROM " + TMP_KONVERSI_ITEM +
+                            " WHERE kd_barang = ? LIMIT 1",
+                    new String[]{kd_barang}
+            );
+
+            if (cursor.moveToFirst()) {
+                int id = cursor.getInt(0);
+                int jumlahLama = cursor.getInt(1);
+
+                ContentValues cv = new ContentValues();
+                cv.put("jumlah", jumlahLama + jumlah);
+
+                int result = db.update(
+                        TMP_KONVERSI_ITEM,
+                        cv,
+                        "id = ?",
+                        new String[]{String.valueOf(id)}
+                );
+
+                if (result <= 0) return false;
+
+            } else {
+                ContentValues cv = new ContentValues();
+                cv.put("kd_barang", kd_barang);
+                cv.put("barcode", barcode);
+                cv.put("nm_barang", nm_barang);
+                cv.put("satuan", satuan);
+                cv.put("jumlah", jumlah);
+
+                long result = db.insert(TMP_KONVERSI_ITEM, null, cv);
+
+                if (result == -1) return false;
+            }
+
+            db.setTransactionSuccessful();
+            return true;
+
+        } finally {
+            if (cursor != null) cursor.close();
+            db.endTransaction();
+        }
+    }
+
+
+
+    public boolean update_tmp_konversi_item(int id, int jumlah) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        if (jumlah <= 0) return false;
+
+        ContentValues cv = new ContentValues();
+        cv.put("jumlah", jumlah);
+
+        return db.update(
+                TMP_KONVERSI_ITEM,
+                cv,
+                "id=?",
+                new String[]{String.valueOf(id)}
+        ) > 0;
+    }
+
+    public boolean hapus_tmp_konversi_item(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        return db.delete(
+                TMP_KONVERSI_ITEM,
+                "id=?",
+                new String[]{String.valueOf(id)}
+        ) > 0;
+    }
+
+    public Cursor tampilkan_tmp_konversi_item() {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        return db.rawQuery(
+                "SELECT * FROM " + TMP_KONVERSI_ITEM + " ORDER BY id ASC",
+                null
+        );
+    }
+
+
+    public int total_tmp_konversi_item() {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        int total = 0;
+
+        Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(jumlah), 0) FROM " + TMP_KONVERSI_ITEM,
+                null
+        );
+
+        try {
+            if (cursor.moveToFirst()) {
+                total = cursor.getInt(0);
+            }
+        } finally {
+            cursor.close();
+        }
+
+        return total;
+    }
+
+
+    public void clear_tmp_konversi() {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        db.beginTransaction();
+
+        try {
+            db.delete(TMP_KONVERSI_ITEM, null, null);
+            db.delete(TMP_KONVERSI, null, null);
+
+            db.setTransactionSuccessful();
+
+        } finally {
+            db.endTransaction();
+        }
     }
 }
 

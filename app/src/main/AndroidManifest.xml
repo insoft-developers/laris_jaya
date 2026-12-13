@@ -135,6 +135,10 @@
             android:theme="@style/Theme.BestbeautyNoBar"
             />
 
+        <activity android:name="com.insoft.laris.admin.konversi.KonversiStokActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
         <activity android:name=".DetailActivity" />
         <activity android:name=".TransaksiActivity" />
         <activity android:name=".SettingActivity" />

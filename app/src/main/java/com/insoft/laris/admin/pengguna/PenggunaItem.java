@@ -47,6 +47,7 @@ public class PenggunaItem extends RecyclerView.Adapter<PenggunaItem.ViewHolder> 
         holder.nmPengguna.setText(pengguna.get(position).getNm_pengguna());
         holder.name.setText(pengguna.get(position).getNama());
         holder.level.setText(pengguna.get(position).getLevel());
+        holder.namaCabang.setText(pengguna.get(position).getNama_cabang());
         holder.rootlayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -71,7 +72,7 @@ public class PenggunaItem extends RecyclerView.Adapter<PenggunaItem.ViewHolder> 
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        private TextView kdPengguna, nmPengguna, name, level;
+        private TextView kdPengguna, nmPengguna, name, level, namaCabang;
         private LinearLayout rootlayout;
 
         public ViewHolder(View itemView) {
@@ -81,6 +82,7 @@ public class PenggunaItem extends RecyclerView.Adapter<PenggunaItem.ViewHolder> 
             nmPengguna = itemView.findViewById(R.id.nmPengguna);
             name = itemView.findViewById(R.id.name);
             level = itemView.findViewById(R.id.level);
+            namaCabang = itemView.findViewById(R.id.namaCabang);
         }
     }
 }

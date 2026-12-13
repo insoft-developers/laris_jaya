@@ -133,6 +133,7 @@ public class PenggunaActivity extends AppCompatActivity implements PenggunaInter
         String level = penggunaList.get(position).getLevel();
         String alamat = penggunaList.get(position).getAlamat();
         String telepon = penggunaList.get(position).getTelepon();
+        int cabang_id = penggunaList.get(position).getCabang_id();
 
 
 
@@ -144,6 +145,7 @@ public class PenggunaActivity extends AppCompatActivity implements PenggunaInter
         intent.putExtra("level", level);
         intent.putExtra("alamat", alamat);
         intent.putExtra("telepon", telepon);
+        intent.putExtra("cabang_id", cabang_id);
         startActivity(intent);
     }
 
