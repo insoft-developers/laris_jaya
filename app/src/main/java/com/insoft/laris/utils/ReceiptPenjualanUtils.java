@@ -26,6 +26,7 @@ import java.util.ArrayList;
 public final class ReceiptPenjualanUtils {
 
     private static final int LEBAR_KARAKTER = 32;
+//    private static final int LEBAR_KARAKTER = 48;
 
 
     private ReceiptPenjualanUtils() {
@@ -189,7 +190,7 @@ public final class ReceiptPenjualanUtils {
 
                 /*
                  * Nama barang dibuat beberapa baris
-                 * agar tidak melewati 32 karakter.
+                 * agar sesuai lebar cetak 32 karakter.
                  */
                 struk.append(
                         bungkusTeks(
@@ -325,6 +326,7 @@ public final class ReceiptPenjualanUtils {
         }
     }
 
+
     public static Bitmap buatGambarStruk(
             SQLiteDatabase database,
             String nota,
@@ -333,24 +335,23 @@ public final class ReceiptPenjualanUtils {
 
         String teks = buatTeksStruk(
                 database,
-                nota, context
-
+                nota,
+                context
         );
 
-        String[] daftarBaris =
-                teks.split("\n", -1);
+        String[] daftarBaris = teks.split("\n", -1);
 
-        int lebarBitmap = 384;
+        int lebarBitmap = 576;
         int paddingHorizontal = 18;
         int paddingVertical = 22;
-        int tinggiBaris = 27;
+
+        // Ukuran font diperbesar
+        int ukuranFont = 28;
+        int tinggiBaris = 42;
 
         int tinggiBitmap =
                 paddingVertical * 2
-                        + Math.max(
-                        daftarBaris.length,
-                        1
-                ) * tinggiBaris;
+                        + Math.max(daftarBaris.length, 1) * tinggiBaris;
 
         Bitmap bitmap = Bitmap.createBitmap(
                 lebarBitmap,
@@ -361,18 +362,18 @@ public final class ReceiptPenjualanUtils {
         Canvas canvas = new Canvas(bitmap);
         canvas.drawColor(Color.WHITE);
 
-        Paint paint = new Paint(
-                Paint.ANTI_ALIAS_FLAG
-        );
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         paint.setColor(Color.BLACK);
-        paint.setTextSize(19f);
+        paint.setTextSize(ukuranFont);
         paint.setTypeface(Typeface.MONOSPACE);
+        paint.setSubpixelText(true);
+        paint.setHinting(Paint.HINTING_ON);
 
-        float posisiY =
-                paddingVertical + 19f;
+        float posisiY = paddingVertical + ukuranFont;
 
         for (String baris : daftarBaris) {
+
             canvas.drawText(
                     baris,
                     paddingHorizontal,
@@ -385,6 +386,7 @@ public final class ReceiptPenjualanUtils {
 
         return bitmap;
     }
+
 
     public static Uri simpanGambarStruk(
             Context context,
@@ -727,8 +729,9 @@ public final class ReceiptPenjualanUtils {
 
         String[] baris = teks.split("\n", -1);
 
-        int lebar = 640;
-        int padding = 24;
+        // Samakan ukuran dengan struk biasa: printer thermal 80mm (576px).
+        int lebar = 576;
+        int padding = 18;
         int ukuranFont = 28;
         int jarakBaris = 42;
 

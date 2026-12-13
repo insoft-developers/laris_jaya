@@ -3,11 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    tools:context=".CustomerActivity"
+    tools:context=".BarangActivity"
     android:layout_height="match_parent"
+    android:id="@+id/root_customer"
     xmlns:android="http://schemas.android.com/apk/res/android">
-
-
     <LinearLayout
 
         android:paddingVertical="2dp"

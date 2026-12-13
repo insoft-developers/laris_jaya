@@ -48,6 +48,12 @@ import java.util.Locale;
 import java.util.Set;
 import android.content.ClipData;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import android.widget.LinearLayout;
+
 public class DetailActivity extends AppCompatActivity {
 
     private RecyclerView rv_detail;
@@ -67,6 +73,28 @@ public class DetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+
+
+        LinearLayout containerTombol = findViewById(R.id.container_tombol);
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+                containerTombol,
+                (view, windowInsets) -> {
+
+                    Insets navigationBar = windowInsets.getInsets(
+                            WindowInsetsCompat.Type.navigationBars()
+                    );
+
+                    view.setPadding(
+                            view.getPaddingLeft(),
+                            view.getPaddingTop(),
+                            view.getPaddingRight(),
+                            navigationBar.bottom
+                    );
+
+                    return windowInsets;
+                }
+        );
 
         bluetoothPermissionLauncher =
                 registerForActivityResult(
@@ -844,7 +872,7 @@ public class DetailActivity extends AppCompatActivity {
         }
 
         new AlertDialog.Builder(this)
-                .setTitle("Pilih printer 58 mm")
+                .setTitle("Pilih printer 80 mm")
                 .setItems(
                         namaPrinter,
                         (dialog, posisi) -> {

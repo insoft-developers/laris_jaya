@@ -23,6 +23,11 @@ import com.insoft.laris.utils.SessionServer;
 import java.util.ArrayList;
 import java.util.List;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import android.view.View;
+
 public class BarangActivity extends AppCompatActivity implements barangInterface {
 
     private RecyclerView rvbarang;
@@ -36,6 +41,26 @@ public class BarangActivity extends AppCompatActivity implements barangInterface
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_barang);
+
+        View root = findViewById(R.id.root_customer);
+
+        final int paddingAtas = root.getPaddingTop();
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+
+            Insets statusBar = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.statusBars()
+            );
+
+            view.setPadding(
+                    view.getPaddingLeft(),
+                    paddingAtas + statusBar.top,
+                    view.getPaddingRight(),
+                    view.getPaddingBottom()
+            );
+
+            return windowInsets;
+        });
         db = new MyDatabaseHelper(this);
         rvbarang = findViewById(R.id.rvbarang);
         etcari = findViewById(R.id.etcari);

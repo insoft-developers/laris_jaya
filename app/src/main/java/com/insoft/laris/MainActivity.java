@@ -67,6 +67,11 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowCompat;
+
 public class MainActivity extends AppCompatActivity implements itemInterface {
     private TextView txtharga, txtitem, txtkeluar;
     private FloatingActionButton fab_barcode, fabitem;
@@ -93,7 +98,34 @@ public class MainActivity extends AppCompatActivity implements itemInterface {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
+
+        View root = findViewById(R.id.main_root);
+
+// Simpan padding asli dari XML
+        final int paddingKiri = root.getPaddingLeft();
+        final int paddingAtas = root.getPaddingTop();
+        final int paddingKanan = root.getPaddingRight();
+        final int paddingBawah = root.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+
+            Insets systemBars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout()
+            );
+
+            view.setPadding(
+                    paddingKiri + systemBars.left,
+                    paddingAtas + systemBars.top,
+                    paddingKanan + systemBars.right,
+                    paddingBawah + systemBars.bottom
+            );
+
+            return windowInsets;
+        });
+
         sessionPelanggan = new SessionPelanggan(this);
         registerAPI = UtilsAPI.getApiService();
 
