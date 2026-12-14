@@ -17,9 +17,18 @@ public class KonversiStokAdapter
         extends RecyclerView.Adapter<KonversiStokAdapter.ViewHolder> {
 
     private final List<KonversiStok> data;
+    private final OnItemClickListener listener;
 
-    public KonversiStokAdapter(List<KonversiStok> data) {
+    public interface OnItemClickListener {
+        void onItemClick(KonversiStok item);
+    }
+
+    public KonversiStokAdapter(
+            List<KonversiStok> data,
+            OnItemClickListener listener
+    ) {
         this.data = data;
+        this.listener = listener;
     }
 
     @NonNull
@@ -55,6 +64,12 @@ public class KonversiStokAdapter
         holder.tvInput.setText(formatJumlah(item.getTotal_input()));
         holder.tvOutput.setText(formatJumlah(item.getTotal_output()));
         holder.tvSisa.setText(formatJumlah(item.getTotal_sisa()));
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onItemClick(item);
+            }
+        });
     }
 
     private String formatJumlah(String nilai) {

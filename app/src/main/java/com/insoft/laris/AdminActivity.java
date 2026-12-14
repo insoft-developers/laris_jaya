@@ -21,7 +21,9 @@ import com.insoft.laris.admin.pengguna.PenggunaModel;
 import com.insoft.laris.admin.piutang.PiutangActivity;
 import com.insoft.laris.admin.SalesReportActivity;
 import com.insoft.laris.admin.pengguna.PenggunaActivity;
+import com.insoft.laris.admin.stok.LaporanStokCabangActivity;
 import com.insoft.laris.admin.supplier.SupplierActivity;
+import com.insoft.laris.admin.transfer.TransferStokActivity;
 import com.insoft.laris.json.BarangResponseJson;
 import com.insoft.laris.json.CustomerRequestJson;
 import com.insoft.laris.json.CustomerResponseJson;
@@ -34,6 +36,7 @@ import com.insoft.laris.utils.RegisterAPI;
 import com.insoft.laris.utils.SessionManager;
 import com.insoft.laris.utils.UtilsAPI;
 
+import java.util.HashMap;
 import java.util.List;
 
 import retrofit2.Call;
@@ -43,7 +46,7 @@ import retrofit2.Response;
 public class AdminActivity extends AppCompatActivity {
     private ProgressBar loading;
     private MaterialCardView btnbarang, btnlaporan, btnpelanggan, btn_sync, btnPengguna, btnPiutang, btnCabang;
-    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian, btnkonversi, btnmutasi;
+    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian, btnkonversi, btnmutasi, btn_laporan_stok_cabang;
     MyDatabaseHelper db;
     private List<Produk> dataProduk;
     private List<Pelanggan> dataPelanggan;
@@ -74,8 +77,27 @@ public class AdminActivity extends AppCompatActivity {
         btn_sync = findViewById(R.id.btn_sync);
         btnPiutang = findViewById(R.id.btn_piutang);
         btnpembelian = findViewById(R.id.btn_pembelian);
+        btn_laporan_stok_cabang = findViewById(R.id.btn_laporan_stok_cabang);
         loading = findViewById(R.id.loading);
         sessionManager = new SessionManager(this);
+
+
+        btnmutasi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AdminActivity.this, TransferStokActivity.class);
+                startActivity(intent);
+            }
+        });
+
+
+        btn_laporan_stok_cabang.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AdminActivity.this, LaporanStokCabangActivity.class);
+                startActivity(intent);
+            }
+        });
 
 
         btnkonversi.setOnClickListener(new View.OnClickListener() {
@@ -191,6 +213,10 @@ public class AdminActivity extends AppCompatActivity {
         registerAPI = UtilsAPI.getApiService();
         loading.setVisibility(View.VISIBLE);
         CustomerRequestJson param = new CustomerRequestJson();
+        HashMap<String, String> user = sessionManager.getSessionData();
+        String userkode = user.get(sessionManager.ID);
+
+        param.setKd_user(userkode);
         param.setKata_cari("");
         registerAPI.product_list(param).enqueue(new Callback<BarangResponseJson>() {
             @Override

@@ -48,12 +48,14 @@ import com.insoft.laris.utils.MasterBarangPrintAdapter;
 import com.insoft.laris.utils.MyDatabaseHelper;
 import com.insoft.laris.utils.ReceiptMasterBarangUtils;
 import com.insoft.laris.utils.RegisterAPI;
+import com.insoft.laris.utils.SessionManager;
 import com.insoft.laris.utils.UtilsAPI;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -77,10 +79,12 @@ public class MasterBarangActivity extends AppCompatActivity implements masterBar
             bluetoothPermissionLauncher;
 
     private List<Produk> dataProduk;
+    private SessionManager session;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_master_barang);
+        session = new SessionManager(this);
         registerAPI = UtilsAPI.getApiService();
         db = new MyDatabaseHelper(this);
         loading = findViewById(R.id.loading);
@@ -418,29 +422,75 @@ public class MasterBarangActivity extends AppCompatActivity implements masterBar
     }
 
     private void fetch_data(String s) {
-        loading.setVisibility(View.VISIBLE);
-        CustomerRequestJson param = new CustomerRequestJson();
-        param.setKata_cari(s);
-        registerAPI.daftar_barang(param).enqueue(new Callback<BarangResponseJson>() {
-            @Override
-            public void onResponse(Call<BarangResponseJson> call, Response<BarangResponseJson> response) {
-                loading.setVisibility(View.GONE);
-                if(response.isSuccessful()) {
-                    String resultcode = response.body().getResultcode();
-                    if(resultcode.equalsIgnoreCase("00")) {
-                        dataProduk = response.body().getData();
-                        ItemMasterBarang itemMasterBarang = new ItemMasterBarang(MasterBarangActivity.this, dataProduk, MasterBarangActivity.this);
-                        itemMasterBarang.notifyDataSetChanged();
-                        rvbarang.setAdapter(itemMasterBarang);
-                    }
-                }
-            }
 
-            @Override
-            public void onFailure(Call<BarangResponseJson> call, Throwable t) {
-                loading.setVisibility(View.GONE);
-            }
-        });
+        loading.setVisibility(View.VISIBLE);
+
+        CustomerRequestJson param = new CustomerRequestJson();
+
+        HashMap<String, String> user = session.getSessionData();
+        String userkode = user.get(session.ID);
+
+        param.setKd_user(userkode);
+        param.setKata_cari(s);
+
+        registerAPI.daftar_barang(param).enqueue(
+                new Callback<BarangResponseJson>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<BarangResponseJson> call,
+                            Response<BarangResponseJson> response
+                    ) {
+                        loading.setVisibility(View.GONE);
+
+                        if (response.isSuccessful() && response.body() != null) {
+
+                            String resultcode = response.body().getResultcode();
+
+                            if ("00".equalsIgnoreCase(resultcode)) {
+
+                                dataProduk = response.body().getData();
+
+                                ItemMasterBarang itemMasterBarang =
+                                        new ItemMasterBarang(
+                                                MasterBarangActivity.this,
+                                                dataProduk,
+                                                MasterBarangActivity.this
+                                        );
+
+                                rvbarang.setAdapter(itemMasterBarang);
+
+                            } else {
+                                Toast.makeText(
+                                        MasterBarangActivity.this,
+                                        "Gagal: " + resultcode,
+                                        Toast.LENGTH_SHORT
+                                ).show();
+                            }
+
+                        } else {
+                            Toast.makeText(
+                                    MasterBarangActivity.this,
+                                    "Response server tidak valid",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<BarangResponseJson> call,
+                            Throwable t
+                    ) {
+                        loading.setVisibility(View.GONE);
+
+                        Toast.makeText(
+                                MasterBarangActivity.this,
+                                "System error: " + t.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
     }
 
     @Override

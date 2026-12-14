@@ -14,10 +14,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.insoft.laris.R;
+import com.insoft.laris.admin.konversi.detail.KonversiStokDetailActivity;
+import com.insoft.laris.admin.konversi.tambah.KonversiStokTambahActivity;
 import com.insoft.laris.utils.RegisterAPI;
+import com.insoft.laris.utils.SessionManager;
 import com.insoft.laris.utils.UtilsAPI;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import retrofit2.Call;
@@ -35,6 +39,7 @@ public class KonversiStokActivity extends AppCompatActivity {
     private LinearLayout layoutKosong;
 
     private List<KonversiStok> daftarKonversi = new ArrayList<>();
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +47,7 @@ public class KonversiStokActivity extends AppCompatActivity {
         setContentView(R.layout.activity_konversi_stok);
 
         api = UtilsAPI.getApiService();
+        sessionManager = new SessionManager(this);
 
         searchKonversi = findViewById(R.id.searchKonversi);
         btnTambahKonversi = findViewById(R.id.btnTambahKonversi);
@@ -75,11 +81,8 @@ public class KonversiStokActivity extends AppCompatActivity {
 
         btnTambahKonversi.setOnClickListener(v -> {
             // Nanti diarahkan ke form tambah konversi
-            Toast.makeText(
-                    this,
-                    "Form konversi akan dibuat berikutnya",
-                    Toast.LENGTH_SHORT
-            ).show();
+           Intent intent = new Intent(KonversiStokActivity.this, KonversiStokTambahActivity.class);
+           startActivity(intent);
         });
     }
 
@@ -87,7 +90,15 @@ public class KonversiStokActivity extends AppCompatActivity {
 
         loadingKonversi.setVisibility(View.VISIBLE);
         layoutKosong.setVisibility(View.GONE);
+
+
         KonversiStokRequestJson param = new KonversiStokRequestJson();
+
+
+        HashMap<String, String> user = sessionManager.getSessionData();
+        String userkode = user.get(sessionManager.ID);
+
+        param.setKdUser(userkode);
         param.setCari(cari);
 
         api.konversi_stok_list(param).enqueue(
@@ -118,8 +129,22 @@ public class KonversiStokActivity extends AppCompatActivity {
                                     ? hasil.getData()
                                     : new ArrayList<>();
 
+
+
                             KonversiStokAdapter adapter =
-                                    new KonversiStokAdapter(daftarKonversi);
+                                    new KonversiStokAdapter(
+                                            daftarKonversi,
+                                            item -> {
+                                                Intent intent = new Intent(
+                                                        KonversiStokActivity.this,
+                                                        KonversiStokDetailActivity.class
+                                                );
+
+                                                intent.putExtra("nota", item.getNota());
+
+                                                startActivity(intent);
+                                            }
+                                    );
 
                             rvKonversi.setAdapter(adapter);
 
@@ -133,6 +158,14 @@ public class KonversiStokActivity extends AppCompatActivity {
                         } else {
                             daftarKonversi.clear();
                             tampilkanKosong();
+
+                            Toast.makeText(
+                                    KonversiStokActivity.this,
+                                    hasil.getMessage() != null
+                                            ? hasil.getMessage()
+                                            : "Data konversi tidak ditemukan",
+                                    Toast.LENGTH_LONG
+                            ).show();
                         }
                     }
 

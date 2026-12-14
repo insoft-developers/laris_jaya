@@ -8,6 +8,11 @@ import com.insoft.laris.admin.cabang.tambah.CabangTambahRequestJson;
 import com.insoft.laris.admin.cabang.tambah.CabangTambahResponseJson;
 import com.insoft.laris.admin.konversi.KonversiStokRequestJson;
 import com.insoft.laris.admin.konversi.KonversiStokResponseJson;
+import com.insoft.laris.admin.konversi.detail.KonversiStokDetailRequestJson;
+import com.insoft.laris.admin.konversi.detail.KonversiStokDetailResponseJson;
+import com.insoft.laris.admin.konversi.hapus.KonversiStokHapusResponseJson;
+import com.insoft.laris.admin.konversi.tambah.KonversiStokSimpanRequestJson;
+import com.insoft.laris.admin.konversi.tambah.KonversiStokSimpanResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusRequestJson;
 import com.insoft.laris.admin.pembayaran.PembayaranHapusResponseJson;
 import com.insoft.laris.admin.pembayaran.PembayaranRequestJson;
@@ -24,12 +29,17 @@ import com.insoft.laris.admin.piutang.PembayaranSimpanRequestJson;
 import com.insoft.laris.admin.piutang.PembayaranSimpanResponseJson;
 import com.insoft.laris.admin.piutang.PiutangRequestJson;
 import com.insoft.laris.admin.piutang.PiutangResponseJson;
+import com.insoft.laris.admin.stok.LaporanStokCabangRequest;
+import com.insoft.laris.admin.stok.LaporanStokCabangResponse;
 import com.insoft.laris.admin.supplier.SupplierRequestJson;
 import com.insoft.laris.admin.supplier.SupplierResponseJson;
 import com.insoft.laris.admin.supplier.hapus.SupplierHapusRequestJson;
 import com.insoft.laris.admin.supplier.hapus.SupplierHapusResponseJson;
 import com.insoft.laris.admin.supplier.tambah.SupplierTambahRequestJson;
 import com.insoft.laris.admin.supplier.tambah.SupplierTambahResponseJson;
+import com.insoft.laris.admin.transfer.TransferCabangResponse;
+import com.insoft.laris.admin.transfer.TransferStokRequest;
+import com.insoft.laris.admin.transfer.TransferStokResponse;
 import com.insoft.laris.json.BarangResponseJson;
 import com.insoft.laris.json.BarcodeCekRequestJson;
 import com.insoft.laris.json.BarcodeCekResponseJson;
@@ -239,6 +249,37 @@ public interface RegisterAPI {
 
     @POST("konversi_stok_list")
     Call<KonversiStokResponseJson> konversi_stok_list(@Body KonversiStokRequestJson param);
+
+    @POST("konversi_stok_simpan")
+    Call<KonversiStokSimpanResponseJson> konversi_stok_simpan(
+            @Body KonversiStokSimpanRequestJson param
+    );
+    @POST("konversi_stok_detail")
+    Call<KonversiStokDetailResponseJson> konversi_stok_detail(
+            @Body KonversiStokDetailRequestJson param
+    );
+
+    @POST("konversi_stok_hapus")
+    Call<KonversiStokHapusResponseJson> konversi_stok_hapus(
+            @Body KonversiStokDetailRequestJson param
+    );
+
+
+    @POST("laporan_stok_semua_cabang")
+    Call<LaporanStokCabangResponse> laporan_stok_semua_cabang(
+            @Body LaporanStokCabangRequest param
+    );
+
+    @POST("transfer_stok_cabang")
+    Call<TransferCabangResponse> transfer_stok_cabang(
+            @Body CustomerRequestJson request
+    );
+
+    @POST("transfer_stok_simpan")
+    Call<TransferStokResponse> transfer_stok_simpan(
+            @Body TransferStokRequest request
+    );
+
 
 
 
