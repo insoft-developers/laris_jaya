@@ -16,7 +16,7 @@ import com.insoft.laris.model.RingkasanTransaksi;
 public class MyDatabaseHelper extends SQLiteOpenHelper {
     private Context context;
     private static final String DATABASE_NAME = "ikasir.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     private static final String TABLE_COUNTER = "counter_nota";
     private static final String TABLE_NAME = "tmp_penjualan";
@@ -97,6 +97,8 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String TMP_KONVERSI = "tmp_konversi_stok";
     private static final String TMP_KONVERSI_ITEM = "tmp_konversi_stok_item";
+
+    private static final String TMP_TRANSFER_STOK_ITEM = "tmp_transfer_stok_item";
 
 
 
@@ -284,6 +286,17 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(tmp_konversi_item_table);
 
+        db.execSQL(
+                "CREATE TABLE IF NOT EXISTS " + TMP_TRANSFER_STOK_ITEM + " (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "kd_barang TEXT NOT NULL UNIQUE, " +
+                        "barcode TEXT, " +
+                        "nm_barang TEXT, " +
+                        "satuan TEXT, " +
+                        "jumlah INTEGER NOT NULL DEFAULT 1" +
+                        ")"
+        );
+
     }
 
 //    @Override
@@ -325,6 +338,19 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
                     ")";
 
             db.execSQL(tmp_konversi_item_table);
+        }
+
+        if (oldVersion < 3) {
+            db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS " + TMP_TRANSFER_STOK_ITEM + " (" +
+                            "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                            "kd_barang TEXT NOT NULL UNIQUE, " +
+                            "barcode TEXT, " +
+                            "nm_barang TEXT, " +
+                            "satuan TEXT, " +
+                            "jumlah INTEGER NOT NULL DEFAULT 1" +
+                            ")"
+            );
         }
     }
 
@@ -1275,6 +1301,125 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
         } finally {
             db.endTransaction();
         }
+    }
+
+
+    // Menambahkan barang ke daftar sementara transfer.
+// Jika barang sudah ada, jumlahnya dijumlahkan.
+    public boolean tambah_tmp_transfer_item(
+            String kd_barang,
+            String barcode,
+            String nm_barang,
+            String satuan,
+            int jumlah
+    ) {
+        if (kd_barang == null || kd_barang.trim().isEmpty() || jumlah <= 0) {
+            return false;
+        }
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.beginTransaction();
+
+        try {
+            Cursor cursor = db.rawQuery(
+                    "SELECT id, jumlah FROM " + TMP_TRANSFER_STOK_ITEM +
+                            " WHERE kd_barang = ? LIMIT 1",
+                    new String[]{kd_barang}
+            );
+
+            try {
+                if (cursor.moveToFirst()) {
+                    int id = cursor.getInt(0);
+                    int jumlahLama = cursor.getInt(1);
+
+                    ContentValues cv = new ContentValues();
+                    cv.put("jumlah", jumlahLama + jumlah);
+
+                    if (db.update(
+                            TMP_TRANSFER_STOK_ITEM,
+                            cv,
+                            "id=?",
+                            new String[]{String.valueOf(id)}
+                    ) <= 0) {
+                        return false;
+                    }
+                } else {
+                    ContentValues cv = new ContentValues();
+                    cv.put("kd_barang", kd_barang);
+                    cv.put("barcode", barcode);
+                    cv.put("nm_barang", nm_barang);
+                    cv.put("satuan", satuan);
+                    cv.put("jumlah", jumlah);
+
+                    if (db.insert(TMP_TRANSFER_STOK_ITEM, null, cv) == -1) {
+                        return false;
+                    }
+                }
+            } finally {
+                cursor.close();
+            }
+
+            db.setTransactionSuccessful();
+            return true;
+
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    public Cursor tampilkan_tmp_transfer_item() {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        return db.rawQuery(
+                "SELECT * FROM " + TMP_TRANSFER_STOK_ITEM + " ORDER BY id ASC",
+                null
+        );
+    }
+
+    public boolean update_tmp_transfer_item(int id, int jumlah) {
+        if (jumlah <= 0) return false;
+
+        ContentValues cv = new ContentValues();
+        cv.put("jumlah", jumlah);
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        return db.update(
+                TMP_TRANSFER_STOK_ITEM,
+                cv,
+                "id=?",
+                new String[]{String.valueOf(id)}
+        ) > 0;
+    }
+
+    public boolean hapus_tmp_transfer_item(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        return db.delete(
+                TMP_TRANSFER_STOK_ITEM,
+                "id=?",
+                new String[]{String.valueOf(id)}
+        ) > 0;
+    }
+
+    public int total_tmp_transfer_item() {
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(jumlah), 0) FROM " + TMP_TRANSFER_STOK_ITEM,
+                null
+        )) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+
+        return 0;
+    }
+
+    public void clear_tmp_transfer_item() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TMP_TRANSFER_STOK_ITEM, null, null);
     }
 }
 

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F6FA">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarTransferTambah"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/white"
+        app:title="Tambah Transfer Stok"
+        app:titleTextColor="#212121"
+        app:navigationIcon="@drawable/ic_arrow_back"/>
+
+    <!-- Informasi Transfer -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="14dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Informasi Transfer"
+                android:textColor="#212121"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="14dp"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutCabangTujuan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Pilih Cabang Tujuan"
+                app:boxBackgroundMode="outline"
+                app:endIconMode="dropdown_menu">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/dropdownCabangTujuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:padding="14dp"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Keterangan (opsional)"
+                app:boxBackgroundMode="outline">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etKeteranganTransfer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:minLines="2"
+                    android:maxLines="3"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Judul Daftar Barang -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Daftar Barang"
+            android:textColor="#212121"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvJumlahBarangTransfer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 item"
+            android:textColor="#1976D2"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <!-- Tombol Tambah Barang -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTambahBarangTransfer"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="8dp"
+        android:text="Tambah Barang"
+        android:textAllCaps="false"
+        app:icon="@drawable/ic_add"
+        app:cornerRadius="10dp"/>
+
+    <!-- Pesan Barang Kosong -->
+    <TextView
+        android:id="@+id/tvBarangKosongTransfer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Belum ada barang yang dipilih"
+        android:textColor="#757575"
+        android:textSize="13sp"
+        android:visibility="visible"/>
+
+    <!-- Daftar Barang: area scroll -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvBarangTransfer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp"
+        android:nestedScrollingEnabled="true"/>
+
+    <!-- Tombol Simpan tetap di bawah -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSimpanTransfer"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_margin="14dp"
+        android:text="Simpan Transfer"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        app:cornerRadius="12dp"/>
+
+</LinearLayout>

@@ -37,9 +37,13 @@ import com.insoft.laris.admin.supplier.hapus.SupplierHapusRequestJson;
 import com.insoft.laris.admin.supplier.hapus.SupplierHapusResponseJson;
 import com.insoft.laris.admin.supplier.tambah.SupplierTambahRequestJson;
 import com.insoft.laris.admin.supplier.tambah.SupplierTambahResponseJson;
-import com.insoft.laris.admin.transfer.TransferCabangResponse;
-import com.insoft.laris.admin.transfer.TransferStokRequest;
-import com.insoft.laris.admin.transfer.TransferStokResponse;
+import com.insoft.laris.admin.transfer.detail.TransferStokDetailRequest;
+import com.insoft.laris.admin.transfer.detail.TransferStokDetailResponse;
+import com.insoft.laris.admin.transfer.tambah.TransferCabangResponse;
+import com.insoft.laris.admin.transfer.TransferStokListRequest;
+import com.insoft.laris.admin.transfer.TransferStokListResponse;
+import com.insoft.laris.admin.transfer.tambah.TransferStokRequest;
+import com.insoft.laris.admin.transfer.tambah.TransferStokResponse;
 import com.insoft.laris.json.BarangResponseJson;
 import com.insoft.laris.json.BarcodeCekRequestJson;
 import com.insoft.laris.json.BarcodeCekResponseJson;
@@ -270,6 +274,11 @@ public interface RegisterAPI {
             @Body LaporanStokCabangRequest param
     );
 
+    @POST("transfer_stok_list")
+    Call<TransferStokListResponse> transfer_stok_list(
+            @Body TransferStokListRequest request
+    );
+
     @POST("transfer_stok_cabang")
     Call<TransferCabangResponse> transfer_stok_cabang(
             @Body CustomerRequestJson request
@@ -282,7 +291,10 @@ public interface RegisterAPI {
 
 
 
-
+    @POST("transfer_stok_detail")
+    Call<TransferStokDetailResponse> transfer_stok_detail(
+            @Body TransferStokDetailRequest request
+    );
 
 
 }
