@@ -1410,23 +1410,17 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
         db.delete(TMP_TRANSFER_STOK_ITEM, null, null);
     }
 
-    public Cursor tampilkan_produk_telur(String kategori, String keyword) {
-        SQLiteDatabase database = this.getReadableDatabase();
+    public Cursor tampilkan_barang_penjualan_telur(String kategori) {
+        SQLiteDatabase db = this.getReadableDatabase();
 
-        String sql = "SELECT * FROM " + MASTER_BARANG +
-                " WHERE UPPER(TRIM(kd_kategori)) = ?";
-
-        ArrayList<String> args = new ArrayList<>();
-        args.add(kategori.trim().toUpperCase(java.util.Locale.US));
-
-        if (keyword != null && !keyword.trim().isEmpty()) {
-            sql += " AND nm_barang LIKE ?";
-            args.add("%" + keyword.trim() + "%");
-        }
-
-        sql += " ORDER BY nm_barang ASC";
-
-        return database.rawQuery(sql, args.toArray(new String[0]));
+        return db.rawQuery(
+                "SELECT kd_barang, barcode, nm_barang, satuan, " +
+                        "harga_jual, harga_beli, kd_kategori " +
+                        "FROM master_barang " +
+                        "WHERE UPPER(TRIM(kd_kategori)) = ? " +
+                        "ORDER BY nm_barang ASC",
+                new String[]{kategori.toUpperCase().trim()}
+        );
     }
 }
 

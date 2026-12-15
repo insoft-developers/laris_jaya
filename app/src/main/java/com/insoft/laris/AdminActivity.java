@@ -18,6 +18,7 @@ import com.insoft.laris.admin.konversi.KonversiStokActivity;
 import com.insoft.laris.admin.pembayaran.PembayaranActivity;
 import com.insoft.laris.admin.pembelian.PembelianActivity;
 import com.insoft.laris.admin.pengguna.PenggunaModel;
+import com.insoft.laris.admin.penjualan.PenjualanTelurActivity;
 import com.insoft.laris.admin.piutang.PiutangActivity;
 import com.insoft.laris.admin.SalesReportActivity;
 import com.insoft.laris.admin.pengguna.PenggunaActivity;
@@ -46,7 +47,7 @@ import retrofit2.Response;
 public class AdminActivity extends AppCompatActivity {
     private ProgressBar loading;
     private MaterialCardView btnbarang, btnlaporan, btnpelanggan, btn_sync, btnPengguna, btnPiutang, btnCabang;
-    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian, btnkonversi, btnmutasi, btn_laporan_stok_cabang;
+    private MaterialCardView btnpembayaran, btnsupplier, btnpembelian, btnkonversi, btnmutasi, btn_laporan_stok_cabang, btn_penjualan_telur;
     MyDatabaseHelper db;
     private List<Produk> dataProduk;
     private List<Pelanggan> dataPelanggan;
@@ -78,8 +79,14 @@ public class AdminActivity extends AppCompatActivity {
         btnPiutang = findViewById(R.id.btn_piutang);
         btnpembelian = findViewById(R.id.btn_pembelian);
         btn_laporan_stok_cabang = findViewById(R.id.btn_laporan_stok_cabang);
+        btn_penjualan_telur = findViewById(R.id.btn_penjualan_telur);
         loading = findViewById(R.id.loading);
         sessionManager = new SessionManager(this);
+
+        btn_penjualan_telur.setOnClickListener(v -> {
+            Intent intent = new Intent(AdminActivity.this, PenjualanTelurActivity.class);
+            startActivity(intent);
+        });
 
 
         btnmutasi.setOnClickListener(new View.OnClickListener() {

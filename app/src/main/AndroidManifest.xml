@@ -167,7 +167,11 @@
             />
 
 
-        <activity android:name="com.insoft.laris.PenjualanTelurActivity"
+        <activity android:name="com.insoft.laris.admin.penjualan.PenjualanTelurActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+        <activity android:name="com.insoft.laris.admin.penjualan.add.PenjualanTelurTambahActivity"
             android:theme="@style/Theme.BestbeautyNoBar"
             />
 

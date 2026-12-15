@@ -25,6 +25,8 @@ import com.insoft.laris.admin.pembelian.tambah.PembelianSImpanRequestJson;
 import com.insoft.laris.admin.pembelian.tambah.PembelianSimpanResponseJson;
 import com.insoft.laris.admin.pengguna.PenggunaRequestJson;
 import com.insoft.laris.admin.pengguna.PenggunaResponseJson;
+import com.insoft.laris.admin.penjualan.PenjualanTelurRequest;
+import com.insoft.laris.admin.penjualan.PenjualanTelurResponse;
 import com.insoft.laris.admin.piutang.PembayaranSimpanRequestJson;
 import com.insoft.laris.admin.piutang.PembayaranSimpanResponseJson;
 import com.insoft.laris.admin.piutang.PiutangRequestJson;
@@ -300,6 +302,32 @@ public interface RegisterAPI {
     @POST("transfer_stok_batal")
     Call<TransferStokResponse> transfer_stok_batal(
             @Body TransferStokBatalRequest request
+    );
+
+
+    @POST("penjualan_telur_list")
+    Call<PenjualanTelurResponse> penjualan_telur_list(
+            @Body PenjualanTelurRequest param
+    );
+
+    @POST("penjualan_telur_detail")
+    Call<PenjualanTelurResponse> penjualan_telur_detail(
+            @Body PenjualanTelurRequest param
+    );
+
+    @POST("penjualan_telur_simpan")
+    Call<PenjualanTelurResponse> penjualan_telur_simpan(
+            @Body PenjualanTelurRequest param
+    );
+
+    @POST("penjualan_telur_update")
+    Call<PenjualanTelurResponse> penjualan_telur_update(
+            @Body PenjualanTelurRequest param
+    );
+
+    @POST("penjualan_telur_hapus")
+    Call<PenjualanTelurResponse> penjualan_telur_hapus(
+            @Body PenjualanTelurRequest param
     );
 
 
