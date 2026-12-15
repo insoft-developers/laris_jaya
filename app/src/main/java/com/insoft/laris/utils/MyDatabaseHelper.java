@@ -13,6 +13,9 @@ import androidx.annotation.Nullable;
 import com.insoft.laris.model.Produk;
 import com.insoft.laris.model.RingkasanTransaksi;
 
+import java.util.ArrayList;
+import java.util.Locale;
+
 public class MyDatabaseHelper extends SQLiteOpenHelper {
     private Context context;
     private static final String DATABASE_NAME = "ikasir.db";
@@ -913,35 +916,20 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
     }
 
     public String generateNota(String userId) {
-        SQLiteDatabase db = this.getWritableDatabase();
 
-        // Ambil 3 digit terakhir user
-        String prefix = userId.substring(userId.length() - 3);
+        // Ambil 2 digit terakhir user
+        String prefix = userId.substring(
+                Math.max(0, userId.length() - 2)
+        );
 
-        int nextNumber = 1;
+        // Ambil waktu sekarang
+        java.text.SimpleDateFormat sdf =
+                new java.text.SimpleDateFormat("yyMMddHHmmss", java.util.Locale.US);
 
-        // Counter per user
-        Cursor cursor = db.rawQuery(
-                "SELECT last_nota FROM " + TABLE_COUNTER +
-                        " WHERE user_id = ? ORDER BY id DESC LIMIT 1",
-                new String[]{userId});
+        String tanggalWaktu = sdf.format(new java.util.Date());
 
-        if (cursor != null && cursor.moveToFirst()) {
-            nextNumber = cursor.getInt(0) + 1;
-        }
-
-        if (cursor != null) {
-            cursor.close();
-        }
-
-        ContentValues cv = new ContentValues();
-        cv.put("user_id", userId);
-        cv.put("last_nota", nextNumber);
-
-        db.insert(TABLE_COUNTER, null, cv);
-
-        // 3 digit user + 6 digit running number = 9 digit
-        return String.format("%s%06d", prefix, nextNumber);
+        // Format: 2 digit user + 12 digit tanggal dan waktu
+        return prefix + tanggalWaktu;
     }
 
 
@@ -1420,6 +1408,25 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
     public void clear_tmp_transfer_item() {
         SQLiteDatabase db = this.getWritableDatabase();
         db.delete(TMP_TRANSFER_STOK_ITEM, null, null);
+    }
+
+    public Cursor tampilkan_produk_telur(String kategori, String keyword) {
+        SQLiteDatabase database = this.getReadableDatabase();
+
+        String sql = "SELECT * FROM " + MASTER_BARANG +
+                " WHERE UPPER(TRIM(kd_kategori)) = ?";
+
+        ArrayList<String> args = new ArrayList<>();
+        args.add(kategori.trim().toUpperCase(java.util.Locale.US));
+
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            sql += " AND nm_barang LIKE ?";
+            args.add("%" + keyword.trim() + "%");
+        }
+
+        sql += " ORDER BY nm_barang ASC";
+
+        return database.rawQuery(sql, args.toArray(new String[0]));
     }
 }
 

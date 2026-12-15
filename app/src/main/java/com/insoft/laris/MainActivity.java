@@ -141,8 +141,10 @@ public class MainActivity extends AppCompatActivity implements itemInterface {
                 if(namapelanggan.getText().toString().isEmpty()) {
                     show_information_dialog("Warning","Harap isi data pelanggan dahulu!");
                 } else {
-                    Intent intent = new Intent(MainActivity.this, BarcodeActivity.class);
-                    startActivity(intent);
+                    Intent intent = new Intent(MainActivity.this,
+                            PenjualanTelurActivity.class);
+
+                    startActivityForResult(intent, 800);
                 }
 
             }
@@ -155,7 +157,7 @@ public class MainActivity extends AppCompatActivity implements itemInterface {
                     show_information_dialog("Warning","Harap isi data pelanggan dahulu!");
                 } else {
                     Intent intent = new Intent(MainActivity.this, BarangActivity.class);
-                    startActivityForResult(intent, 800);
+                    startActivityForResult(intent, 1800);
                 }
 
             }
@@ -930,6 +932,10 @@ public class MainActivity extends AppCompatActivity implements itemInterface {
             sessionPelanggan.createSession(intent_kode_pelanggan, intent_nama_pelanggan, intent_alamat_pelanggan, intent_grup_pelanggan);
         } else if(resultCode == Activity.RESULT_OK && requestCode == 600){
             displayData();
+
+        } else if (resultCode == Activity.RESULT_OK && requestCode == 1800) {
+            displayData();
+
         } else if(resultCode == Activity.RESULT_OK && requestCode == 800){
             int hargaaktif = 0;
             int konversi = data.getIntExtra("intent_konversi", 0);

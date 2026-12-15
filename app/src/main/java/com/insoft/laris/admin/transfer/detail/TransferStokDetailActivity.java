@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.insoft.laris.R;
+import com.insoft.laris.admin.transfer.hapus.TransferStokBatalRequest;
+import com.insoft.laris.admin.transfer.tambah.TransferStokResponse;
 import com.insoft.laris.utils.RegisterAPI;
 import com.insoft.laris.utils.SessionManager;
 import com.insoft.laris.utils.UtilsAPI;
@@ -108,7 +110,7 @@ public class TransferStokDetailActivity extends AppCompatActivity {
         btnHapus = findViewById(R.id.btnHapus);
         btnWhatsapp = findViewById(R.id.btnWhatsapp);
 
-//        btnHapus.setOnClickListener(v -> konfirmasiHapus());
+        btnHapus.setOnClickListener(v -> konfirmasiHapus());
 
 
         btnWhatsapp.setOnClickListener(v -> buatDanKirimNota());
@@ -499,5 +501,91 @@ public class TransferStokDetailActivity extends AppCompatActivity {
                     Toast.LENGTH_LONG
             ).show();
         }
+    }
+
+    private void konfirmasiHapus() {
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Hapus Transfer Stok")
+                .setMessage(
+                        "Apakah Anda yakin ingin membatalkan transfer ini?\n\n" +
+                                "Stok barang akan dikembalikan oleh sistem."
+                )
+                .setNegativeButton("Tidak", null)
+                .setPositiveButton("Ya, Hapus", (dialog, which) -> hapusTransfer())
+                .show();
+    }
+
+
+    private void hapusTransfer() {
+
+        btnHapus.setEnabled(false);
+        btnHapus.setText("Memproses...");
+
+        TransferStokBatalRequest request =
+                new TransferStokBatalRequest(kdUser, transferId);
+
+        api.transfer_stok_batal(request).enqueue(
+                new Callback<TransferStokResponse>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<TransferStokResponse> call,
+                            Response<TransferStokResponse> response) {
+
+                        btnHapus.setEnabled(true);
+                        btnHapus.setText("Hapus");
+
+                        if (!response.isSuccessful() || response.body() == null) {
+                            Toast.makeText(
+                                    TransferStokDetailActivity.this,
+                                    "Gagal membatalkan transfer",
+                                    Toast.LENGTH_LONG
+                            ).show();
+                            return;
+                        }
+
+                        TransferStokResponse result = response.body();
+
+                        if ("00".equals(result.getResultcode())) {
+
+                            Toast.makeText(
+                                    TransferStokDetailActivity.this,
+                                    result.getMessage() != null
+                                            ? result.getMessage()
+                                            : "Transfer berhasil dibatalkan",
+                                    Toast.LENGTH_LONG
+                            ).show();
+
+                            setResult(RESULT_OK);
+                            finish();
+
+                        } else {
+
+                            Toast.makeText(
+                                    TransferStokDetailActivity.this,
+                                    result.getMessage() != null
+                                            ? result.getMessage()
+                                            : "Transfer gagal dibatalkan",
+                                    Toast.LENGTH_LONG
+                            ).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<TransferStokResponse> call,
+                            Throwable t) {
+
+                        btnHapus.setEnabled(true);
+                        btnHapus.setText("Hapus");
+
+                        Toast.makeText(
+                                TransferStokDetailActivity.this,
+                                "Koneksi gagal: " + t.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
     }
 }

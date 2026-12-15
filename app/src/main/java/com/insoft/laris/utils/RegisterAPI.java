@@ -39,6 +39,7 @@ import com.insoft.laris.admin.supplier.tambah.SupplierTambahRequestJson;
 import com.insoft.laris.admin.supplier.tambah.SupplierTambahResponseJson;
 import com.insoft.laris.admin.transfer.detail.TransferStokDetailRequest;
 import com.insoft.laris.admin.transfer.detail.TransferStokDetailResponse;
+import com.insoft.laris.admin.transfer.hapus.TransferStokBatalRequest;
 import com.insoft.laris.admin.transfer.tambah.TransferCabangResponse;
 import com.insoft.laris.admin.transfer.TransferStokListRequest;
 import com.insoft.laris.admin.transfer.TransferStokListResponse;
@@ -294,6 +295,11 @@ public interface RegisterAPI {
     @POST("transfer_stok_detail")
     Call<TransferStokDetailResponse> transfer_stok_detail(
             @Body TransferStokDetailRequest request
+    );
+
+    @POST("transfer_stok_batal")
+    Call<TransferStokResponse> transfer_stok_batal(
+            @Body TransferStokBatalRequest request
     );
 
 

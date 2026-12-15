@@ -45,7 +45,7 @@ public class ItemBarang extends RecyclerView.Adapter<ItemBarang.ViewHolder> {
         NumberFormat formatRupiah = NumberFormat.getCurrencyInstance(localeID);
 
         holder.namabarang.setText(produks.get(position).getNm_barang());
-        holder.satuan.setText(produks.get(position).getSatuan());
+        holder.satuan.setText(produks.get(position).getSatuan() +" - "+ produks.get(position).getKd_kategori());
         holder.konversi.setText("Konversi ( "+String.valueOf(produks.get(position).getKonversi())+" )");
 
         holder.stok.setText(String.valueOf(produks.get(position).getStok()));
