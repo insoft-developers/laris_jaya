@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.insoft.laris.R;
+import com.insoft.laris.admin.transfer.detail.TransferStokDetailActivity;
 import com.insoft.laris.admin.transfer.tambah.TransferStokTambahActivity;
 import com.insoft.laris.utils.RegisterAPI;
 import com.insoft.laris.utils.SessionManager;

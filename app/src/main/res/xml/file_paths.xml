@@ -13,4 +13,8 @@
         name="master_barang"
         path="master_barang/" />
 
+    <cache-path
+        name="transfer_stok"
+        path="transfer_stok/" />
+
 </paths>

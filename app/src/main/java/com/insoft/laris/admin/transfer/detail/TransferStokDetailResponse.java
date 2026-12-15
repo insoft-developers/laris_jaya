@@ -8,97 +8,104 @@ public class TransferStokDetailResponse {
     @SerializedName("resultcode")
     private String resultcode;
 
-    @SerializedName("data")
-    private Data data;
-
     @SerializedName("message")
     private String message;
 
+    @SerializedName("header")
+    private Header header;
+
+    @SerializedName("data")
+    private List<Item> data;
+
     public String getResultcode() {
         return resultcode;
-    }
-
-    public Data getData() {
-        return data;
     }
 
     public String getMessage() {
         return message;
     }
 
-    public static class Data {
+    public Header getHeader() {
+        return header;
+    }
+
+    public List<Item> getData() {
+        return data;
+    }
+
+    public static class Header {
+
+        @SerializedName("id")
+        private String id;
 
         @SerializedName("no_transfer")
-        private String no_transfer;
+        private String noTransfer;
 
         @SerializedName("tanggal")
         private String tanggal;
 
-        @SerializedName("cabang_asal")
-        private String cabang_asal;
+        @SerializedName("nama_asal")
+        private String namaAsal;
 
-        @SerializedName("cabang_tujuan")
-        private String cabang_tujuan;
+        @SerializedName("nama_tujuan")
+        private String namaTujuan;
 
         @SerializedName("keterangan")
         private String keterangan;
 
-        @SerializedName("items")
-        private List<Item> items;
+        public String getId() {
+            return id;
+        }
 
-        public String getNo_transfer() {
-            return no_transfer;
+        public String getNoTransfer() {
+            return noTransfer;
         }
 
         public String getTanggal() {
             return tanggal;
         }
 
-        public String getCabang_asal() {
-            return cabang_asal;
+        public String getNamaAsal() {
+            return namaAsal;
         }
 
-        public String getCabang_tujuan() {
-            return cabang_tujuan;
+        public String getNamaTujuan() {
+            return namaTujuan;
         }
 
         public String getKeterangan() {
             return keterangan;
-        }
-
-        public List<Item> getItems() {
-            return items;
         }
     }
 
     public static class Item {
 
         @SerializedName("kd_barang")
-        private String kd_barang;
+        private String kdBarang;
 
         @SerializedName("nm_barang")
-        private String nm_barang;
-
-        @SerializedName("satuan")
-        private String satuan;
+        private String nmBarang;
 
         @SerializedName("jumlah")
-        private int jumlah;
+        private String jumlah;
 
-        public String getKd_barang() {
-            return kd_barang;
+        @SerializedName("harga_jual")
+        private String hargaJual;
+
+        public String getKdBarang() {
+            return kdBarang;
         }
 
-        public String getNm_barang() {
-            return nm_barang;
+        public String getNmBarang() {
+            return nmBarang;
         }
 
-        public String getSatuan() {
-            return satuan;
-        }
-
-        public int getJumlah() {
+        public String getJumlah() {
             return jumlah;
+        }
+
+        public String getHargaJual() {
+            return hargaJual;
         }
     }
 }
