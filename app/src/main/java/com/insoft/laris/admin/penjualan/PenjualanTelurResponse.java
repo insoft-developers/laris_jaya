@@ -55,6 +55,8 @@ public class PenjualanTelurResponse {
         private long belanja;
         private String kd_user;
 
+
+
         public String getNota() {
             return nota;
         }
@@ -70,7 +72,17 @@ public class PenjualanTelurResponse {
         public String getKd_user() {
             return kd_user;
         }
+
+        public String getKeterangan() {
+            return keterangan;
+        }
+
+        public String getKd_pelanggan() {
+            return kd_pelanggan;
+        }
     }
+
+
 
     public static class Item {
         private String kd_barang;

@@ -27,6 +27,7 @@ import com.insoft.laris.admin.pengguna.PenggunaRequestJson;
 import com.insoft.laris.admin.pengguna.PenggunaResponseJson;
 import com.insoft.laris.admin.penjualan.PenjualanTelurRequest;
 import com.insoft.laris.admin.penjualan.PenjualanTelurResponse;
+import com.insoft.laris.admin.penjualan.detail.PenjualanTelurDetailResponse;
 import com.insoft.laris.admin.piutang.PembayaranSimpanRequestJson;
 import com.insoft.laris.admin.piutang.PembayaranSimpanResponseJson;
 import com.insoft.laris.admin.piutang.PiutangRequestJson;
@@ -310,8 +311,10 @@ public interface RegisterAPI {
             @Body PenjualanTelurRequest param
     );
 
+
+
     @POST("penjualan_telur_detail")
-    Call<PenjualanTelurResponse> penjualan_telur_detail(
+    Call<PenjualanTelurDetailResponse> penjualan_telur_detail(
             @Body PenjualanTelurRequest param
     );
 

@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.insoft.laris.R;
 import com.insoft.laris.admin.penjualan.add.PenjualanTelurTambahActivity;
+import com.insoft.laris.admin.penjualan.detail.PenjualanTelurDetailActivity;
 import com.insoft.laris.utils.RegisterAPI;
 import com.insoft.laris.utils.SessionManager;
 import com.insoft.laris.utils.UtilsAPI;
@@ -299,13 +300,14 @@ public class PenjualanTelurActivity extends AppCompatActivity
     @Override
     public void onKlik(PenjualanTelur item) {
 
-        Toast.makeText(
-                this,
-                "Nota: " + item.getNota(),
-                Toast.LENGTH_SHORT
-        ).show();
+        Intent intent = new Intent(
+                PenjualanTelurActivity.this,
+                PenjualanTelurDetailActivity.class
+        );
 
-        // Nanti diarahkan ke halaman detail Penjualan Telur.
+        intent.putExtra("nota", item.getNota());
+
+        startActivity(intent);
     }
 
     @Override
