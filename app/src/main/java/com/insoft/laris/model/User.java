@@ -7,6 +7,24 @@ public class User {
     private String alamat;
     private String telepon;
     private String level;
+    private String cabang_id;
+    private String nama_cabang;
+
+    public String getCabang_id() {
+        return cabang_id;
+    }
+
+    public void setCabang_id(String cabang_id) {
+        this.cabang_id = cabang_id;
+    }
+
+    public String getNama_cabang() {
+        return nama_cabang;
+    }
+
+    public void setNama_cabang(String nama_cabang) {
+        this.nama_cabang = nama_cabang;
+    }
 
     public String getKd_pengguna() {
         return kd_pengguna;

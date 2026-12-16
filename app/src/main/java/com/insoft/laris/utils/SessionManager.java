@@ -23,6 +23,9 @@ public class SessionManager {
     public static final String FULLNAME = "FULLNAME";
     public static final String USERNAME = "USERNAME";
 
+    public static final String CABANG_ID = "CABANG_ID";
+    public static final String CABANG_NAME = "CABANG_NAME";
+
 
     public SessionManager(Context context) {
         this.context = context;
@@ -30,11 +33,13 @@ public class SessionManager {
         editor = sharedPreferences.edit();
     }
 
-    public void createSession(String id, String fullname, String username) {
+    public void createSession(String id, String fullname, String username, String cabangId, String cabangName) {
         editor.putBoolean(LOGIN, true);
         editor.putString(ID, id);
         editor.putString(FULLNAME, fullname);
         editor.putString(USERNAME, username);
+        editor.putString(CABANG_ID, cabangId);
+        editor.putString(CABANG_NAME, cabangName);
         editor.apply();
     }
 
@@ -46,7 +51,7 @@ public class SessionManager {
 
     public void checkLogin(){
         if(this.isLoggin()){
-            Intent i = new Intent(context, MainActivity.class);
+            Intent i = new Intent(context, AdminActivity.class);
             context.startActivity(i);
             ((LoginActivity)context).finish();
         }
@@ -58,6 +63,8 @@ public class SessionManager {
         user.put(ID, sharedPreferences.getString(ID, null));
         user.put(FULLNAME, sharedPreferences.getString(FULLNAME, null));
         user.put(USERNAME, sharedPreferences.getString(USERNAME, null));
+        user.put(CABANG_ID, sharedPreferences.getString(CABANG_ID, null));
+        user.put(CABANG_NAME, sharedPreferences.getString(CABANG_NAME, null));
         return user;
     }
 

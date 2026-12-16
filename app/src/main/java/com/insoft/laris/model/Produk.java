@@ -18,6 +18,16 @@ public class Produk {
     private int harga_freelance;
     private int harga_karton_freelance;
 
+    private String kd_barang_normal;
+
+    public String getKd_barang_normal() {
+        return kd_barang_normal;
+    }
+
+    public void setKd_barang_normal(String kd_barang_normal) {
+        this.kd_barang_normal = kd_barang_normal;
+    }
+
     public int getHarga_reseller() {
         return harga_reseller;
     }

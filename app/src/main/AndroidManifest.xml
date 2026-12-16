@@ -80,16 +80,14 @@
             android:theme="@style/Theme.Bestbeauty" />
         <activity
             android:name=".admin.BarangEditActivity"
-            android:label="Edit Barang"
-            android:theme="@style/Theme.Bestbeauty" />
+            android:theme="@style/Theme.BestbeautyNoBar" />
         <activity
             android:name=".admin.BarcodeActivity"
             android:label="Scan Barcode Produk"
             android:theme="@style/Theme.Bestbeauty" />
         <activity
             android:name=".admin.BarangAddActivity"
-            android:label="Tambah Barang"
-            android:theme="@style/Theme.Bestbeauty" />
+            android:theme="@style/Theme.BestbeautyNoBar" />
         <activity
             android:name=".admin.MasterBarangActivity"
             android:label="Master Barang"

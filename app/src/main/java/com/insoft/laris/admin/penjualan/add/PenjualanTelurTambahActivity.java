@@ -37,6 +37,9 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import android.content.Intent;
+import androidx.appcompat.app.AlertDialog;
+
 public class PenjualanTelurTambahActivity extends AppCompatActivity {
 
     private MyDatabaseHelper db;
@@ -444,6 +447,19 @@ public class PenjualanTelurTambahActivity extends AppCompatActivity {
         HashMap<String, String> user = session.getSessionData();
 
         String kdUser = user.get(session.ID);
+        String namaUserTemp = user.get(session.FULLNAME);
+        String namaCabangTemp = user.get(session.CABANG_NAME);
+
+        if (namaUserTemp == null || namaUserTemp.trim().isEmpty()) {
+            namaUserTemp = kdUser;
+        }
+
+        if (namaCabangTemp == null || namaCabangTemp.trim().isEmpty()) {
+            namaCabangTemp = "-";
+        }
+
+        final String namaUser = namaUserTemp;
+        final String namaCabang = namaCabangTemp;
 
         if (kdUser == null || kdUser.trim().isEmpty()) {
             Toast.makeText(
@@ -495,16 +511,34 @@ public class PenjualanTelurTambahActivity extends AppCompatActivity {
 
                     String nota = hasil.getNota();
 
-                    Toast.makeText(
-                            PenjualanTelurTambahActivity.this,
-                            "Penjualan berhasil disimpan. Nota: " + nota,
-                            Toast.LENGTH_LONG
-                    ).show();
+                    new AlertDialog.Builder(PenjualanTelurTambahActivity.this)
+                            .setTitle("Penjualan Berhasil")
+                            .setMessage(
+                                    "Penjualan berhasil disimpan dengan nota "
+                                            + nota
+                                            + ".\n\nApakah Anda ingin membagikan struk melalui WhatsApp?"
+                            )
+                            .setCancelable(false)
+                            .setPositiveButton("Bagikan Struk", (dialog, which) -> {
 
-                    setResult(RESULT_OK);
-                    finish();
+                                bagikanStrukWhatsApp(
+                                        nota,
+                                        tanggal,
+                                        namaUser,
+                                        namaCabang
+                                );
 
-                } else {
+                                setResult(RESULT_OK);
+                                finish();
+                            })
+                            .setNegativeButton("Tidak", (dialog, which) -> {
+
+                                setResult(RESULT_OK);
+                                finish();
+                            })
+                            .show();
+
+                }else {
 
                     Toast.makeText(
                             PenjualanTelurTambahActivity.this,
@@ -534,5 +568,103 @@ public class PenjualanTelurTambahActivity extends AppCompatActivity {
             }
         });
     }
+
+    private String buatTeksStruk(
+            String nota,
+            String tanggal,
+            String namaUser,
+            String namaCabang
+    ) {
+
+        StringBuilder struk = new StringBuilder();
+
+        struk.append("LAPORAN PENJUALAN TELUR\n");
+        struk.append("==============================\n");
+        struk.append("Nota       : ").append(nota).append("\n");
+        struk.append("Tanggal    : ").append(tanggal).append("\n");
+        struk.append("User       : ").append(namaUser).append("\n");
+        struk.append("Cabang     : ").append(namaCabang).append("\n");
+        struk.append("==============================\n\n");
+
+        long totalNormal = 0;
+        long totalPecah = 0;
+
+        struk.append("TELUR NORMAL\n");
+
+        for (BarisProduk item : produkNormal) {
+            if (item.jumlah > 0) {
+                long subtotal = item.getSubtotal();
+                totalNormal += subtotal;
+
+                struk.append(item.nama).append("\n");
+                struk.append(item.jumlah).append(" ")
+                        .append(item.satuan)
+                        .append(" x ")
+                        .append(formatRupiah(item.harga))
+                        .append("\n");
+                struk.append("Subtotal: ")
+                        .append(formatRupiah(subtotal))
+                        .append("\n\n");
+            }
+        }
+
+        struk.append("TELUR PECAH\n");
+
+        for (BarisProduk item : produkPecah) {
+            if (item.jumlah > 0) {
+                long subtotal = item.getSubtotal();
+                totalPecah += subtotal;
+
+                struk.append(item.nama).append("\n");
+                struk.append(item.jumlah).append(" ")
+                        .append(item.satuan)
+                        .append(" x ")
+                        .append(formatRupiah(item.harga))
+                        .append("\n");
+                struk.append("Subtotal: ")
+                        .append(formatRupiah(subtotal))
+                        .append("\n\n");
+            }
+        }
+
+        long grandTotal = totalNormal + totalPecah;
+
+        struk.append("==============================\n");
+        struk.append("Total Normal : ")
+                .append(formatRupiah(totalNormal)).append("\n");
+        struk.append("Total Pecah  : ")
+                .append(formatRupiah(totalPecah)).append("\n");
+        struk.append("------------------------------\n");
+        struk.append("TOTAL BAYAR  : ")
+                .append(formatRupiah(grandTotal)).append("\n");
+        struk.append("==============================\n");
+        struk.append("***");
+
+        return struk.toString();
+    }
+
+    private void bagikanStrukWhatsApp(
+            String nota,
+            String tanggal,
+            String namaUser,
+            String namaCabang
+    ) {
+
+        String teksStruk = buatTeksStruk(
+                nota,
+                tanggal,
+                namaUser,
+                namaCabang
+        );
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, teksStruk);
+
+        startActivity(
+                Intent.createChooser(intent, "Bagikan Laporan Penjualan")
+        );
+    }
+
 
 }

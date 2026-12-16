@@ -495,22 +495,40 @@ public class MasterBarangActivity extends AppCompatActivity implements masterBar
 
     @Override
     public void pilihProduk(int posisi) {
-        Intent intent = new Intent(MasterBarangActivity.this, BarangEditActivity.class);
-        intent.putExtra("_kodebarang", dataProduk.get(posisi).getKd_barang());
-        intent.putExtra("_barcode", dataProduk.get(posisi).getBarcode());
-        intent.putExtra("_namabarang", dataProduk.get(posisi).getNm_barang());
-        intent.putExtra("_hargabeli", dataProduk.get(posisi).getHarga_beli());
-        intent.putExtra("_konversi", dataProduk.get(posisi).getKonversi());
-        intent.putExtra("_hargajual", dataProduk.get(posisi).getHarga_jual());
-        intent.putExtra("_hargajualkarton", dataProduk.get(posisi).getHj());
-        intent.putExtra("_hargamember", dataProduk.get(posisi).getHarga_member());
-        intent.putExtra("_hargamemberkarton", dataProduk.get(posisi).getDiskon_member());
-        intent.putExtra("_hargafreelance", dataProduk.get(posisi).getHarga_freelance());
-        intent.putExtra("_hargareseller", dataProduk.get(posisi).getHarga_reseller());
-        intent.putExtra("_stok", dataProduk.get(posisi).getStok());
-        intent.putExtra("_hargafreelancekarton", dataProduk.get(posisi).getHarga_karton_freelance());
-        startActivity(intent);
 
+        Produk produk = dataProduk.get(posisi);
+
+        Intent intent = new Intent(
+                MasterBarangActivity.this,
+                BarangEditActivity.class
+        );
+
+        intent.putExtra("_kodebarang", produk.getKd_barang());
+        intent.putExtra("_barcode", produk.getBarcode());
+        intent.putExtra("_namabarang", produk.getNm_barang());
+
+        intent.putExtra("_hargabeli", produk.getHarga_beli());
+        intent.putExtra("_konversi", produk.getKonversi());
+        intent.putExtra("_hargajual", produk.getHarga_jual());
+        intent.putExtra("_hargajualkarton", produk.getHj());
+
+        intent.putExtra("_hargamember", produk.getHarga_member());
+        intent.putExtra("_hargamemberkarton", produk.getDiskon_member());
+
+        intent.putExtra("_hargafreelance", produk.getHarga_freelance());
+        intent.putExtra("_hargareseller", produk.getHarga_reseller());
+
+        intent.putExtra("_stok", produk.getStok());
+        intent.putExtra("_hargafreelancekarton", produk.getHarga_karton_freelance());
+
+        // Data kategori dan satuan
+        intent.putExtra("_kategori", produk.getKd_kategori());
+        intent.putExtra("_satuan", produk.getSatuan());
+
+        // Relasi Telur Pecah ke Telur Normal
+        intent.putExtra("_kd_barang_normal", produk.getKd_barang_normal());
+
+        startActivity(intent);
     }
 
     @Override
@@ -567,5 +585,14 @@ public class MasterBarangActivity extends AppCompatActivity implements masterBar
                 loading.setVisibility(View.GONE);
             }
         });
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Muat ulang daftar barang setiap kembali ke halaman ini
+        fetch_data("");
     }
 }

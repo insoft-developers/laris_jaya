@@ -1,224 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".admin.BarangEditActivity">
+
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
-            android:layout_margin="15dp"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_margin="15dp"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:weightSum="2"
-                android:orientation="horizontal"
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:text="Edit Barang"
+                android:textColor="@color/black"
+                android:textSize="22sp"
+                android:textStyle="bold" />
 
-                <EditText
-                    android:layout_weight="0.3"
-                    android:id="@+id/et_barcode"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Barcode"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Ubah informasi dan harga produk"
+                android:textColor="#777777"
+                android:textSize="13sp" />
 
-                <ImageButton
-                    android:id="@+id/btnbarcode"
-                    android:layout_marginLeft="5dp"
-                    android:layout_marginTop="17dp"
-                    android:background="@color/colorPrimary"
-                    android:layout_weight="1.7"
-                    android:src="@drawable/ic_barcode"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"/>
-            </LinearLayout>
-
+            <!-- Nama Barang -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Nama Barang"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/et_nama_barang"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="Nama Barang"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:hint="Masukkan nama barang"
+                android:padding="15dp" />
 
+            <!-- Kategori -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Kategori Barang"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp" />
 
+            <Spinner
+                android:id="@+id/spn_kategori"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="12dp" />
+
+            <!-- Barang Normal Pasangan Telur Pecah -->
+            <TextView
+                android:id="@+id/tv_label_barang_normal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Pasangan Telur Normal"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <Spinner
+                android:id="@+id/spn_barang_normal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="12dp"
+                android:visibility="gone" />
+
+            <!-- Satuan -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Satuan"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spn_satuan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="12dp" />
+
+            <!-- Harga Beli -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Harga Beli"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp" />
 
             <EditText
-                android:inputType="number"
                 android:id="@+id/et_harga_beli"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:background="@drawable/button_round_4"
-                android:hint="Harga Beli"
+                android:hint="Masukkan harga beli"
+                android:inputType="number"
+                android:padding="15dp" />
+
+            <!-- Harga Jual -->
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_weight="1"
-                    android:id="@+id/et_konversi"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Konversi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-
-
-            <LinearLayout
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginRight="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_jual"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Harga Jual"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginLeft="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_jual_karton"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="H. Jual Karton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginRight="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_member"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Harga Member"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginLeft="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_member_karton"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="H. Member Karton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:visibility="gone"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginRight="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_freelance"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="Harga Freelance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-                <EditText
-                    android:inputType="number"
-                    android:layout_marginLeft="5dp"
-                    android:layout_weight="1"
-                    android:id="@+id/et_harga_freelance_karton"
-                    android:layout_marginTop="15dp"
-                    android:padding="15dp"
-                    android:background="@drawable/button_round_4"
-                    android:hint="H. Frelance Karton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Harga Jual"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="14sp" />
 
             <EditText
-                android:inputType="number"
-                android:id="@+id/et_harga_reseller"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
-                android:background="@drawable/button_round_4"
-                android:hint="Harga Reseller"
+                android:id="@+id/et_harga_jual"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:hint="Masukkan harga jual"
+                android:inputType="number"
+                android:padding="15dp" />
+
 
 
             <EditText
+                android:id="@+id/et_harga_member"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/button_round_4"
+                android:hint="Masukkan harga member"
                 android:inputType="number"
+                android:padding="15dp"
+                android:visibility="gone" />
+
+
+
+            <EditText
                 android:id="@+id/et_stok"
-                android:layout_marginTop="15dp"
-                android:padding="15dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:background="@drawable/button_round_4"
                 android:hint="Stok"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:inputType="number"
+                android:padding="15dp"
+                android:visibility="gone" />
 
-
-
+            <!-- Tombol Simpan -->
             <Button
-                android:layout_marginBottom="50dp"
-                android:layout_marginTop="40dp"
                 android:id="@+id/btn_simpan_barang"
-                android:textColor="@color/white"
-                android:background="@drawable/button_round_7"
-                android:text="Update"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="40dp"
+                android:background="@drawable/button_round_7"
+                android:text="Update Barang"
+                android:textColor="@color/white" />
 
         </LinearLayout>
     </ScrollView>
 
     <ProgressBar
-        android:visibility="gone"
-        android:layout_centerInParent="true"
         android:id="@+id/loading"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone" />
 
 </RelativeLayout>
