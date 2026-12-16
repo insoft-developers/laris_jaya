@@ -40,7 +40,38 @@
             android:textColor="#D9E7FA"
             android:textSize="13sp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="vertical"
+            android:background="#25FFFFFF"
+            android:padding="12dp">
+
+
+            <TextView
+                android:id="@+id/tvAdminFullname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Nama: -"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvAdminCabang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Cabang: -"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
     </LinearLayout>
+
+
 
     <!-- Isi menu -->
     <androidx.core.widget.NestedScrollView

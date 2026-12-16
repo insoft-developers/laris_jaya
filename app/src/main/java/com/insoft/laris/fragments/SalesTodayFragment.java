@@ -56,7 +56,8 @@ public class SalesTodayFragment extends Fragment {
         rvsalestoday.setLayoutManager(llm);
         HashMap<String, String> user = sessionManager.getSessionData();
         String userid = user.get(sessionManager.ID);
-        int idcabang = 1;
+
+        int idcabang = Integer.parseInt(user.get(sessionManager.CABANG_ID));
 
         fetch_data(userid, idcabang);
 

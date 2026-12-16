@@ -81,6 +81,25 @@ public class AdminActivity extends AppCompatActivity {
         btn_laporan_stok_cabang = findViewById(R.id.btn_laporan_stok_cabang);
         btn_penjualan_telur = findViewById(R.id.btn_penjualan_telur);
         loading = findViewById(R.id.loading);
+
+
+        TextView tvFullname = findViewById(R.id.tvAdminFullname);
+        TextView tvCabang = findViewById(R.id.tvAdminCabang);
+
+        SessionManager session = new SessionManager(this);
+        HashMap<String, String> user = session.getSessionData();
+
+        String username = user.get(session.ID);
+        String fullname = user.get(session.FULLNAME);
+        String cabang = user.get(session.CABANG_NAME);
+
+
+
+        tvFullname.setText("Nama: " +
+                (fullname != null ? fullname : "-"));
+
+        tvCabang.setText("Cabang: " +
+                (cabang != null ? cabang : "-"));
         sessionManager = new SessionManager(this);
 
         btn_penjualan_telur.setOnClickListener(v -> {
