@@ -74,6 +74,9 @@
 
 
     <!-- Isi menu -->
+
+    <!-- Loading overlay -->
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll_admin"
         android:layout_width="0dp"
@@ -87,8 +90,10 @@
         android:paddingBottom="30dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header_admin">
+        app:layout_constraintTop_toBottomOf="@id/header_admin"
+        app:layout_constraintVertical_bias="1.0">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -411,9 +416,7 @@
                 </LinearLayout>
 
 
-
             </com.google.android.material.card.MaterialCardView>
-
 
 
             <!-- Data Cabang -->
@@ -503,6 +506,88 @@
                 android:textColor="#1F2937"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+
+            <!-- Point of Sales -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btn_point_of_sales"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:strokeColor="#E4E8ED"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="88dp"
+                    android:orientation="horizontal"
+                    android:padding="15dp">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_icon_menu_blue">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Point of Sales"
+                            android:src="@drawable/ic_penjualan"
+                            app:tint="#1565C0" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Point of Sales"
+                            android:textColor="#1F2937"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Transaksi penjualan secara langsung"
+                            android:textColor="#7B8490"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_arrow_menu"
+                        android:gravity="center"
+                        android:text="›"
+                        android:textColor="#1565C0"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+
+
+
 
 
             <!-- Penjualan Telur -->
@@ -614,8 +699,7 @@
                             android:layout_height="30dp"
                             android:layout_gravity="center"
                             android:contentDescription="Laporan Penjualan"
-                            android:src="@drawable/ic_payment"
-                            />
+                            android:src="@drawable/ic_payment" />
 
                     </FrameLayout>
 
@@ -690,8 +774,8 @@
                             android:layout_height="30dp"
                             android:layout_gravity="center"
                             android:contentDescription="Barang Masuk"
-                            app:tint="#18864B"
-                            android:src="@drawable/ic_barang_masuk" />
+                            android:src="@drawable/ic_barang_masuk"
+                            app:tint="#18864B" />
 
                     </FrameLayout>
 
@@ -891,7 +975,6 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:visibility="gone"
                 android:id="@+id/btn_barang_keluar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -899,6 +982,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
+                android:visibility="gone"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="3dp"
@@ -924,8 +1008,7 @@
                             android:layout_gravity="center"
                             android:contentDescription="Laporan Penjualan"
                             android:src="@drawable/ic_barang_keluar"
-                            app:tint="#D32F2F"
-                            />
+                            app:tint="#D32F2F" />
 
                     </FrameLayout>
 
@@ -969,7 +1052,6 @@
             </com.google.android.material.card.MaterialCardView>
 
 
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -980,6 +1062,84 @@
                 android:textColor="#1F2937"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+
+            <!-- Summary Penjualan -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btn_summary_penjualan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:strokeColor="#E4E8ED"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="88dp"
+                    android:orientation="horizontal"
+                    android:padding="15dp">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_icon_menu_green">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Summary Penjualan"
+                            android:src="@drawable/ic_penjualan"
+                            app:tint="#18864B" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Summary Penjualan"
+                            android:textColor="#1F2937"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Ringkasan penjualan seluruh cabang"
+                            android:textColor="#7B8490"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_arrow_menu"
+                        android:gravity="center"
+                        android:text="›"
+                        android:textColor="#18864B"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
 
             <!-- Laporan Stok Cabang -->
@@ -1310,7 +1470,6 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Loading overlay -->
     <FrameLayout
 
         android:id="@+id/loading_container"

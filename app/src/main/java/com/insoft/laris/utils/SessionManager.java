@@ -26,6 +26,8 @@ public class SessionManager {
     public static final String CABANG_ID = "CABANG_ID";
     public static final String CABANG_NAME = "CABANG_NAME";
 
+    public static final String LEVEL = "LEVEL";
+
 
     public SessionManager(Context context) {
         this.context = context;
@@ -33,13 +35,14 @@ public class SessionManager {
         editor = sharedPreferences.edit();
     }
 
-    public void createSession(String id, String fullname, String username, String cabangId, String cabangName) {
+    public void createSession(String id, String fullname, String username, String cabangId, String cabangName, String level) {
         editor.putBoolean(LOGIN, true);
         editor.putString(ID, id);
         editor.putString(FULLNAME, fullname);
         editor.putString(USERNAME, username);
         editor.putString(CABANG_ID, cabangId);
         editor.putString(CABANG_NAME, cabangName);
+        editor.putString(LEVEL, level);
         editor.apply();
     }
 
@@ -65,6 +68,7 @@ public class SessionManager {
         user.put(USERNAME, sharedPreferences.getString(USERNAME, null));
         user.put(CABANG_ID, sharedPreferences.getString(CABANG_ID, null));
         user.put(CABANG_NAME, sharedPreferences.getString(CABANG_NAME, null));
+        user.put(LEVEL, sharedPreferences.getString(LEVEL, null));
         return user;
     }
 

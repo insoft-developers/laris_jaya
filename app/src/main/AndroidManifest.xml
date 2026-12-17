@@ -178,6 +178,27 @@
             />
 
 
+        <activity android:name="com.insoft.laris.report.SummaryPenjualanActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+        <activity android:name="com.insoft.laris.report.summary.DashboardLaporanPenjualanActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+        <activity android:name="com.insoft.laris.report.summary.PenjualanPerCabangActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+        <activity android:name="com.insoft.laris.report.summary.PenjualanPerItemActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+        <activity android:name="com.insoft.laris.report.summary.PerbandinganCabangActivity"
+            android:theme="@style/Theme.BestbeautyNoBar"
+            />
+
+
 
         <activity android:name=".DetailActivity" />
         <activity android:name=".TransaksiActivity" />

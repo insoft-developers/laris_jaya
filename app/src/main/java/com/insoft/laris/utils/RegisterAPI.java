@@ -92,6 +92,8 @@ import com.insoft.laris.json.TransferPenjualanRequestJson;
 import com.insoft.laris.json.TransferPenjualanResponseJson;
 import com.insoft.laris.json.UpadateItemResponseJson;
 import com.insoft.laris.json.UpdateItemRequestJson;
+import com.insoft.laris.report.summary.SummaryRequest;
+import com.insoft.laris.report.summary.SummaryResponse;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -332,6 +334,31 @@ public interface RegisterAPI {
     Call<PenjualanTelurResponse> penjualan_telur_hapus(
             @Body PenjualanTelurRequest param
     );
+
+
+
+    // SUMMARY PENJUALAN
+
+    @POST("summary_dashboard")
+    Call<SummaryResponse<Object>> summary_dashboard(
+            @Body SummaryRequest param
+    );
+
+    @POST("summary_per_cabang")
+    Call<SummaryResponse<SummaryResponse.CabangItem>> summary_per_cabang(
+            @Body SummaryRequest param
+    );
+
+    @POST("summary_per_item")
+    Call<SummaryResponse<SummaryResponse.ItemPenjualan>> summary_per_item(
+            @Body SummaryRequest param
+    );
+
+    @POST("summary_perbandingan_cabang")
+    Call<SummaryResponse<SummaryResponse.PerbandinganItem>> summary_perbandingan_cabang(
+            @Body SummaryRequest param
+    );
+
 
 
 }

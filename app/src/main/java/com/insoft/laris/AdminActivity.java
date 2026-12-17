@@ -32,6 +32,7 @@ import com.insoft.laris.json.PenggunaTransferRequestJson;
 import com.insoft.laris.json.PenggunaTransferResponseJson;
 import com.insoft.laris.model.Pelanggan;
 import com.insoft.laris.model.Produk;
+import com.insoft.laris.report.SummaryPenjualanActivity;
 import com.insoft.laris.utils.MyDatabaseHelper;
 import com.insoft.laris.utils.RegisterAPI;
 import com.insoft.laris.utils.SessionManager;
@@ -86,13 +87,25 @@ public class AdminActivity extends AppCompatActivity {
         TextView tvFullname = findViewById(R.id.tvAdminFullname);
         TextView tvCabang = findViewById(R.id.tvAdminCabang);
 
-        SessionManager session = new SessionManager(this);
-        HashMap<String, String> user = session.getSessionData();
+        MaterialCardView btnSummaryPenjualan =
+                findViewById(R.id.btn_summary_penjualan);
 
-        String username = user.get(session.ID);
-        String fullname = user.get(session.FULLNAME);
-        String cabang = user.get(session.CABANG_NAME);
+        btnSummaryPenjualan.setOnClickListener(v -> {
+            startActivity(new Intent(
+                    AdminActivity.this,
+                    SummaryPenjualanActivity.class
+            ));
+        });
 
+        // Inisialisasi SessionManager
+        sessionManager = new SessionManager(this);
+
+// Ambil data session
+        HashMap<String, String> user = sessionManager.getSessionData();
+
+        String username = user.get(SessionManager.ID);
+        String fullname = user.get(SessionManager.FULLNAME);
+        String cabang = user.get(SessionManager.CABANG_NAME);
 
 
         tvFullname.setText("Nama: " +
@@ -100,19 +113,45 @@ public class AdminActivity extends AppCompatActivity {
 
         tvCabang.setText("Cabang: " +
                 (cabang != null ? cabang : "-"));
-        sessionManager = new SessionManager(this);
+
+
+        aturMenuBerdasarkanLevel();
+
+
+
+        MaterialCardView btnPointOfSales = findViewById(R.id.btn_point_of_sales);
+
+        btnPointOfSales.setOnClickListener(v -> {
+            Intent intent = new Intent(AdminActivity.this, MainActivity.class);
+            startActivity(intent);
+        });
 
         btn_penjualan_telur.setOnClickListener(v -> {
-            Intent intent = new Intent(AdminActivity.this, PenjualanTelurActivity.class);
-            startActivity(intent);
+
+            sync_product_only(() -> {
+                Intent intent = new Intent(
+                        AdminActivity.this,
+                        PenjualanTelurActivity.class
+                );
+                startActivity(intent);
+            });
+
+
         });
 
 
         btnmutasi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(AdminActivity.this, TransferStokActivity.class);
-                startActivity(intent);
+
+
+                sync_product_only(() -> {
+                    Intent intent = new Intent(
+                            AdminActivity.this,
+                            TransferStokActivity.class
+                    );
+                    startActivity(intent);
+                });
             }
         });
 
@@ -129,8 +168,14 @@ public class AdminActivity extends AppCompatActivity {
         btnkonversi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(AdminActivity.this, KonversiStokActivity.class);
-                startActivity(intent);
+
+                sync_product_only(() -> {
+                    Intent intent = new Intent(
+                            AdminActivity.this,
+                            KonversiStokActivity.class
+                    );
+                    startActivity(intent);
+                });
             }
         });
 
@@ -145,8 +190,15 @@ public class AdminActivity extends AppCompatActivity {
         btnpembelian.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(AdminActivity.this, PembelianActivity.class);
-                startActivity(intent);
+
+
+                sync_product_only(() -> {
+                    Intent intent = new Intent(
+                            AdminActivity.this,
+                            PembelianActivity.class
+                    );
+                    startActivity(intent);
+                });
             }
         });
 
@@ -381,4 +433,132 @@ public class AdminActivity extends AppCompatActivity {
             }
         });
     }
+
+
+    private void sync_product_only(Runnable onComplete) {
+
+        registerAPI = UtilsAPI.getApiService();
+        loading.setVisibility(View.VISIBLE);
+
+        CustomerRequestJson param = new CustomerRequestJson();
+
+        HashMap<String, String> user = sessionManager.getSessionData();
+        String userkode = user.get(sessionManager.ID);
+
+        param.setKd_user(userkode);
+        param.setKata_cari("");
+
+        registerAPI.product_list(param).enqueue(new Callback<BarangResponseJson>() {
+
+            @Override
+            public void onResponse(Call<BarangResponseJson> call,
+                                   Response<BarangResponseJson> response) {
+
+                loading.setVisibility(View.GONE);
+
+                if (response.isSuccessful() && response.body() != null) {
+
+                    String resultcode = response.body().getResultcode();
+
+                    if (resultcode.equalsIgnoreCase("00")) {
+
+                        dataProduk = response.body().getData();
+
+                        if (dataProduk != null && !dataProduk.isEmpty()) {
+
+                            db.clear_master_barang();
+
+                            for (Produk p : dataProduk) {
+                                db.insert_master_barang(
+                                        p.getKd_barang(),
+                                        p.getBarcode(),
+                                        p.getNm_barang(),
+                                        p.getKd_kategori(),
+                                        p.getHarga_beli(),
+                                        p.getHarga_jual(),
+                                        p.getSatuan(),
+                                        p.getStok(),
+                                        p.getKonversi(),
+                                        p.getHj(),
+                                        p.getHarga_member(),
+                                        p.getDiskon_member(),
+                                        p.getKd_supplier(),
+                                        p.getDiskon(),
+                                        p.getHarga_reseller()
+                                );
+                            }
+
+                            db.close();
+
+                            Toast.makeText(AdminActivity.this,
+                                    "Produk berhasil disinkronisasi: " + dataProduk.size(),
+                                    Toast.LENGTH_LONG).show();
+
+                            // Pindah halaman setelah produk selesai disimpan
+                            if (onComplete != null) {
+                                onComplete.run();
+                            }
+
+                        } else {
+                            Log.e("SYNC", "Data produk kosong");
+
+                            Toast.makeText(AdminActivity.this,
+                                    "Data produk kosong",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+
+                    } else {
+                        Toast.makeText(AdminActivity.this,
+                                "Gagal sinkronisasi produk",
+                                Toast.LENGTH_SHORT).show();
+                    }
+
+                } else {
+                    Toast.makeText(AdminActivity.this,
+                            "Response server tidak valid",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BarangResponseJson> call, Throwable t) {
+
+                loading.setVisibility(View.GONE);
+
+                Toast.makeText(AdminActivity.this,
+                        "Koneksi gagal: " + t.getMessage(),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+
+    private void aturMenuBerdasarkanLevel() {
+
+        HashMap<String, String> user = sessionManager.getSessionData();
+
+        String level = user.get(SessionManager.LEVEL);
+
+        boolean isAdministrator = level != null
+                && level.trim().equalsIgnoreCase("Administrator");
+
+        if (!isAdministrator) {
+
+            // Menu Utama
+            findViewById(R.id.btn_pelangggan).setVisibility(View.GONE);
+            findViewById(R.id.btn_pengguna).setVisibility(View.GONE);
+            findViewById(R.id.btn_supplier).setVisibility(View.GONE);
+            findViewById(R.id.btn_cabang).setVisibility(View.GONE);
+
+            // Menu Transaksi
+            findViewById(R.id.btn_pembelian).setVisibility(View.GONE);
+            findViewById(R.id.btn_konversi_stok).setVisibility(View.GONE);
+
+            // Menu Laporan
+            findViewById(R.id.btn_summary_penjualan).setVisibility(View.GONE);
+            findViewById(R.id.btn_laporan_stok_cabang).setVisibility(View.GONE);
+        }
+    }
+
+
 }
